@@ -66,3 +66,8 @@ input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--color-primary-6);
 }
+
+/* 앱 화면 기본 글꼴 (스타일 가이드: 본문은 나눔스퀘어라운드) */
+body {
+  font-family: 'NanumSquareRound', sans-serif;
+}

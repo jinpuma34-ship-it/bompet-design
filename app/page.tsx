@@ -2,6 +2,7 @@
 import Link from "next/link";
 
 const versions = [
+  { id: 'guardian', name: '보호자 앱', description: '반려동물 주인(보호자)이 로그인해서 돌봄 일정을 만들고 링크로 공유하는 실제 서비스 화면' },
   { id: 'wireframe', name: 'Wireframe', description: '기존 웹·모바일 로우파이 와이어프레임' },
   { id: 'style-guide', name: 'Style Guide', description: '디자인과 개발에서 공통으로 따르는 컬러, 타이포그래피, 컴포넌트 및 간격 기준' },
 ] as const
