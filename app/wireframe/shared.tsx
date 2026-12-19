@@ -37,7 +37,7 @@ export const T = {
   blue200: primaryScale[2],
   accent: primaryScale[6],
   accentLight: primaryScale[0],
-  onPrimary: "#061018",
+  onPrimary: "#FFFFFF",
   neutral900: "#0B1820",
   neutral800: neutralScale[8],
   neutral700: "#354D5E",

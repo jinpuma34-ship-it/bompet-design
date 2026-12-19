@@ -38,7 +38,7 @@ const T = {
   blue200: primaryScale[2],
   accent: primaryScale[6],
   accentLight: primaryScale[0],
-  onPrimary: "#061018",
+  onPrimary: "#FFFFFF",
   neutral900: "#0B1820",
   neutral800: neutralScale[8],
   neutral700: "#354D5E",
@@ -53,7 +53,7 @@ const T = {
 };
 
 const brandButton = "min-h-11 rounded-xl px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-8";
-const primaryButton = `${brandButton} bg-primary-6 text-on-primary hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white`;
+const primaryButton = `${brandButton} bg-primary-6 text-white hover:bg-primary-8 active:bg-primary-9`;
 
 const assetPathPrefix = "/assets";
 const logoVariants = [
