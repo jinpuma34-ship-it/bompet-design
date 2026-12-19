@@ -2,7 +2,7 @@
 
 반려동물 주인(보호자)의 회원가입, 로그인, 내 정보 확인 기능을 제공하는 백엔드 API 입니다.
 
-- **서버 주소(Base URL)**: `https://(Render 서버 주소)` — 예: `https://bompet-design-1-xxxx.onrender.com`
+- **서버 주소(Base URL)**: `https://bompet-design-1.onrender.com`
 - **데이터 형식**: 요청과 응답 모두 JSON (`Content-Type: application/json`)
 - **인증 방식**: 로그인하면 토큰(JWT)을 받고, 로그인이 필요한 API 는 요청 헤더에 `Authorization: Bearer 토큰` 을 보냅니다. 토큰은 7일 동안 유효합니다.
 - **참고**: 무료 서버는 한동안 사용하지 않으면 잠들어서 첫 요청이 30초~1분 느릴 수 있습니다.
