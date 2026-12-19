@@ -38,7 +38,7 @@ const T = {
   blue200: primaryScale[2],
   accent: primaryScale[6],
   accentLight: primaryScale[0],
-  onPrimary: "#FFFFFF",
+  onPrimary: "#061018",
   neutral900: "#0B1820",
   neutral800: neutralScale[8],
   neutral700: "#354D5E",
@@ -245,7 +245,7 @@ export default function StyleGuide() {
               </thead>
               <tbody>
                 {[
-                  ["Primary", T.blue500, T.onPrimary, "저장, 링크 생성 등 주요 CTA"],
+                  ["Primary", T.blue500, T.white, "저장, 링크 생성 등 주요 CTA"],
                   ["Primary Hover", T.blue700, T.white, "포인터를 올린 상태"],
                   ["Primary Pressed", primaryScale[8], T.white, "버튼을 누른 상태"],
                   ["Secondary", "transparent / border", T.blue700, "부가 액션 (복사, 공유)"],

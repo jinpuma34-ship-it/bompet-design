@@ -37,7 +37,7 @@ export const T = {
   blue200: primaryScale[2],
   accent: primaryScale[6],
   accentLight: primaryScale[0],
-  onPrimary: "#FFFFFF",
+  onPrimary: "#061018",
   neutral900: "#0B1820",
   neutral800: neutralScale[8],
   neutral700: "#354D5E",
@@ -156,7 +156,7 @@ export function Placeholder({ h = "h-8", className = "" }: { h?: string; classNa
 }
 
 export function Btn({ label, filled = false, onClick }: { label: string; filled?: boolean; onClick?: () => void }) {
-  const base = filled ? "bg-primary-6 text-on-primary" : "border-2 border-primary-6 text-primary-8 bg-transparent";
+  const base = filled ? "bg-primary-6 text-white" : "border-2 border-primary-6 text-primary-8 bg-transparent";
   const colors = onClick && filled ? `${base} hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white` : onClick ? `${base} hover:bg-primary-1 active:bg-primary-2` : base;
   if (onClick) {
     return <button type="button" onClick={onClick} className={`min-h-11 w-full rounded-xl px-3 py-2 text-sm font-bold ${colors} ${previewFocus}`}>{label}</button>;
@@ -513,7 +513,7 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
           <div className="text-right"><AccountTextAction label="비밀번호 찾기" onClick={onReset} /></div>
         </div>
         {isLocked && <p className="text-sm text-neutral-700">로그인은 {secondsLeft}초 후에 다시 시도할 수 있어요.</p>}
-        {onLogin ? <button type="submit" aria-disabled={isLocked} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 py-2 text-sm font-semibold text-on-primary aria-disabled:bg-neutral-100 aria-disabled:text-neutral-500 ${previewFocus}`}>로그인</button> : <Btn label="로그인" filled />}
+        {onLogin ? <button type="submit" aria-disabled={isLocked} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 py-2 text-sm font-semibold text-white aria-disabled:bg-neutral-100 aria-disabled:text-neutral-500 ${previewFocus}`}>로그인</button> : <Btn label="로그인" filled />}
         <div className="flex items-center gap-3 text-sm text-neutral-600">
           <span className="h-px flex-1 bg-neutral-200" />
           또는
@@ -619,7 +619,7 @@ export function PasswordResetPreview({ onBack }: { onBack?: () => void }) {
       {confirmed ? <p role="status" className="rounded-lg bg-neutral-100 p-3">재설정 안내 요청을 확인했습니다. 실제 메일은 발송되지 않았습니다.</p> : (
         <>
           <label className="grid gap-1 font-semibold">가입 이메일<input className={previewInput} type="email" required disabled={!onBack} placeholder="pet@example.com" /></label>
-          {onBack ? <button type="submit" className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 font-bold text-on-primary ${previewFocus}`}>재설정 안내 요청</button> : <Btn label="재설정 안내 요청" filled />}
+          {onBack ? <button type="submit" className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 font-bold text-white ${previewFocus}`}>재설정 안내 요청</button> : <Btn label="재설정 안내 요청" filled />}
         </>
       )}
       <Btn label="로그인으로 돌아가기" onClick={onBack} />
@@ -733,7 +733,7 @@ export function WebPetRegistration({ onSave, onCancel, compact = false, showExam
         </label>
         <div className={`flex flex-wrap justify-center gap-2 ${fullRow}`}>
           <button type="button" disabled={!onCancel} onClick={onCancel} className={`min-h-11 rounded-lg border border-neutral-400 bg-white px-4 text-sm font-semibold text-neutral-700 ${previewFocus}`}>취소</button>
-          <button type="submit" disabled={!onSave} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 text-sm font-semibold text-on-primary ${previewFocus}`}>등록하기</button>
+          <button type="submit" disabled={!onSave} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 text-sm font-semibold text-white ${previewFocus}`}>등록하기</button>
         </div>
       </form>
     </section>
@@ -749,8 +749,8 @@ export function WebPageHeader({ title, description, action, onAction }: { title:
         <div className="mt-1 text-sm text-neutral-600">{description}</div>
       </div>
       {onAction
-        ? <button type="button" onClick={onAction} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-on-primary ${previewFocus}`}>{action}</button>
-        : <div className="rounded-xl bg-primary-6 px-4 py-2 text-sm font-semibold text-on-primary">{action}</div>}
+        ? <button type="button" onClick={onAction} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-white ${previewFocus}`}>{action}</button>
+        : <div className="rounded-xl bg-primary-6 px-4 py-2 text-sm font-semibold text-white">{action}</div>}
     </div>
   );
 }
@@ -908,7 +908,7 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
               <div className="mt-2 text-sm leading-relaxed text-neutral-600">반려동물 기본 정보가 삭제되며, 기존 돌봄 일정과 일지는 기록으로 유지됩니다.</div>
               <div className="mt-6 flex flex-wrap justify-end gap-2">
                 <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-lg border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-700 ${previewFocus}`}>취소</button>
-                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-on-primary ${previewFocus}`}>정보 삭제</button>
+                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-xl bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-white ${previewFocus}`}>정보 삭제</button>
               </div>
             </div>
           </div>
