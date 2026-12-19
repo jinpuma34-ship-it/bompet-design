@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { T, previewFocus, type PreviewPet } from "./shared";
+import { T, previewFocus, exceptionScreens, type ExceptionScreen, type PreviewPet, type WebScreen } from "./shared";
 import { Wireframes } from "./mobile";
+import { WebDashboardWireframe, webPageMeta } from "./web";
 
 export default function WireframeApp() {
-  const [tab, setTab] = useState<"wireframe" | "web-wireframe" | "corporate-web-wireframe" | "interaction">("wireframe");
+  const [tab, setTab] = useState<"wireframe" | "web-wireframe">("wireframe");
   const [previewPets, setPreviewPets] = useState<PreviewPet[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -63,8 +64,6 @@ export default function WireframeApp() {
             {([
               ["wireframe", "로우파이 와이어프레임 (기본)"],
               ["web-wireframe", "웹용 로우파이 와이어 프레임(개인용)"],
-              ["corporate-web-wireframe", "웹용 로우파이 와이어프레임(기업용)"],
-              ["interaction", "인터랙션 미리보기"],
             ] as const).map(([id, label]) => (
               <button
                 key={id}
@@ -89,6 +88,19 @@ export default function WireframeApp() {
       </div>
 
       {tab === "wireframe" && <Wireframes careVariant="checkbox" pets={previewPets} />}
+      {tab === "web-wireframe" && (
+        <section aria-label="개인용 웹 와이어프레임 전체 화면" className="grid gap-5 py-4">
+          {(Object.keys(webPageMeta) as WebScreen[]).filter((page) => !Object.prototype.hasOwnProperty.call(exceptionScreens, page)).map((page) => (
+            <WebDashboardWireframe key={page} documentPage={page} pets={previewPets} />
+          ))}
+          <section aria-labelledby="web-exceptions-heading" className="grid gap-5">
+            <h2 id="web-exceptions-heading" className="mx-auto w-full max-w-[1400px] px-3 text-lg font-bold text-gray-800 sm:px-8">예외 및 오류 처리 화면</h2>
+            {(Object.keys(exceptionScreens) as ExceptionScreen[]).sort().map((page) => (
+              <WebDashboardWireframe key={page} documentPage={page} pets={previewPets} />
+            ))}
+          </section>
+        </section>
+      )}
     </div>
   );
 }
