@@ -1,26 +1,45 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=NanumSquareRound:wght@400;700;800&display=swap');
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary-1: #eff8ff;
+  --color-primary-2: #d9efff;
+  --color-primary-3: #b0ddfc;
+  --color-primary-4: #7cc5f4;
+  --color-primary-5: #43a7e6;
+  --color-primary-6: #0c83d1;
+  --color-primary-7: #086eaf;
+  --color-primary-8: #07598f;
+  --color-primary-9: #084571;
+  --color-primary-10: #08334f;
+  --color-on-primary: #061018;
+  --color-blue-50: var(--color-primary-1);
+  --color-blue-100: var(--color-primary-2);
+  --color-blue-200: var(--color-primary-3);
+  --color-blue-500: var(--color-primary-6);
+  --color-blue-700: var(--color-primary-8);
+  --color-blue-900: var(--color-primary-10);
+  --color-neutral-50: #e9eef2;
+  --color-neutral-100: #dde5ea;
+  --color-neutral-200: #cbd6de;
+  --color-neutral-300: #bbcad5;
+  --color-neutral-400: #8fa2b0;
+  --color-neutral-500: #6b8191;
+  --color-neutral-600: #4a6374;
+  --color-neutral-700: #354d5e;
+  --color-neutral-900: #0b1820;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: 'TmoneyRoundWind';
+  font-weight: 400;
+  font-style: normal;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWind-Regular.woff') format('woff');
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@font-face {
+  font-family: 'TmoneyRoundWind';
+  font-weight: 800;
+  font-style: normal;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWind-ExtraBold.woff') format('woff');
 }
