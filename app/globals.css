@@ -1,6 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=NanumSquareRound:wght@400;700;800&display=swap');
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Inter:Light';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans KR:Light';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('https://static.figma.com/font/NotoSansKR-VF_2') format('woff2');
+}
+
+
 @theme {
   --color-primary-1: #eff8ff;
   --color-primary-2: #d9efff;
