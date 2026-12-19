@@ -26,6 +26,8 @@
 | `CORS_ORIGIN` | 화면(프론트엔드) 주소. 여러 개면 쉼표로 구분 |
 | `PORT` | 포트 (Render 가 자동으로 넣어 줌) |
 
+배포한 서버가 정상으로 처리하는지 확인하려면 `node scripts/check-api.js` 를 실행합니다. (요청 8개의 상태 코드와 응답을 차례로 보여 줍니다)
+
 로컬 실행: `backend/.env.example` 을 복사해서 `backend/.env` 를 만들고 값을 채운 뒤 실행합니다.
 
 ```bash
