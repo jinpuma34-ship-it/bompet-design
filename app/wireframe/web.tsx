@@ -138,7 +138,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
       <div className="flex min-h-[720px] flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm md:flex-row">
         <aside className={caregiverView ? "hidden" : "flex shrink-0 flex-col border-b border-neutral-200 bg-neutral-50 p-4 md:w-52 md:border-r md:border-b-0"}>
           <div className="flex items-center gap-2 border-b border-neutral-200 pb-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-6 text-xs font-black text-on-primary">B</div>
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-6 text-xs font-black text-on-primary">B</div>
             <div>
               <div className="text-sm font-bold text-neutral-700">봄펫</div>
               <div className="text-sm text-neutral-600">보호자 웹</div>
@@ -154,7 +154,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
             })}
           </nav>
           <div className="flex-1" />
-          <div className="rounded-xl border border-neutral-200 bg-white p-3">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-3">
             <div className="text-sm font-bold text-neutral-600">박지은 보호자</div>
             <div className="mt-1 break-words text-sm text-neutral-600">{session || emptyDashboard ? (pets.length ? `반려동물 ${pets.length}마리 등록됨` : "등록한 반려동물 없음") : "코코와 구피의 보호자"}</div>
             <div className="mt-3"><Btn label="로그아웃" onClick={go("login")} /></div>
@@ -204,7 +204,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
                 ["등록 반려동물", `${3 + pets.length}마리`, pets.length ? `최근 등록: ${pets[0].name}` : "코코 · 구피 · 나비"],
                 ["활성 공유 링크", "1개", "김민지에게 공유 중"],
               ].map(([label, value, note]) => (
-                <div key={label} className="rounded-xl border border-neutral-200 p-4">
+                <div key={label} className="rounded-2xl border border-neutral-200 p-4">
                   <div className="text-sm font-semibold text-neutral-600">{label}</div>
                   <div className="mt-2 text-xl font-bold text-neutral-700">{value}</div>
                   <div className="mt-1 break-words text-sm text-neutral-600">{note}</div>
@@ -213,7 +213,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
             </div>
 
             <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
-              <div className="rounded-xl border border-neutral-200 p-5">
+              <div className="rounded-2xl border border-neutral-200 p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-sm font-bold text-neutral-700">최근 돌봄 일정</div>
@@ -222,7 +222,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
                   <div><Btn label="전체 일정 보기" onClick={go("schedule")} /></div>
                 </div>
                 <div className="mt-4 flex flex-col gap-2">
-                  <div className="rounded-xl border-2 border-neutral-500 p-3">
+                  <div className="rounded-2xl border-2 border-primary-6 bg-primary-1 p-3">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="text-sm font-bold text-neutral-700">9월 24일–9월 26일</div>
@@ -239,7 +239,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
                     </div>
                     <div className="mt-3"><Btn label="진행 현황 보기" onClick={go("B-09")} /></div>
                   </div>
-                  <div className="rounded-xl border border-neutral-200 p-3">
+                  <div className="rounded-2xl border border-neutral-200 p-3">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="text-sm font-bold text-neutral-700">8월 10일–8월 12일</div>
@@ -254,7 +254,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
                 </div>
               </div>
 
-              <div className="rounded-xl border border-neutral-200 p-5">
+              <div className="rounded-2xl border border-neutral-200 p-5">
                 <div className="text-sm font-bold text-neutral-700">일정 상태</div>
                 <div className="mt-1 text-sm text-neutral-600">전체 돌봄 일정의 상태를 확인해요.</div>
                 <div className="mt-5 flex justify-center">
@@ -274,7 +274,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
               </div>
             </div>
 
-            <div className="rounded-xl border border-neutral-200 p-5">
+            <div className="rounded-2xl border border-neutral-200 p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-sm font-bold text-neutral-700">반려동물별 최근 돌봄 일지</div>

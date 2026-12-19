@@ -135,7 +135,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
               {onNavigate ? <div><Btn label="전체 보기" onClick={go("B-12")} /></div> : <div className="mt-2 text-sm font-semibold text-neutral-500">전체 보기 →</div>}
             </div>
             {session ? <SavedCareSchedules schedules={session.schedules} /> : <>
-            <div className="rounded-xl border-2 border-neutral-500 p-2.5">
+            <div className="rounded-2xl border-2 border-primary-6 bg-primary-1 p-2.5">
               <div className="flex items-start justify-between">
                 <div><div className="text-sm font-bold text-neutral-700">코코 · 구피</div><div className="mt-0.5 text-sm text-neutral-600">9/24–9/26 · 돌봄자 김민지</div></div>
                 <Tag label="진행 중" />
@@ -144,7 +144,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
               <div className="mt-1 text-sm text-neutral-600">오늘 4개 중 1개 완료</div>
               {onNavigate ? <div className="mt-2"><Btn label="진행 현황 보기" onClick={go("B-09")} /></div> : <div className="text-right text-sm text-neutral-600">상세 보기</div>}
             </div>
-            <div className="rounded-xl border border-neutral-200 p-2.5">
+            <div className="rounded-2xl border border-neutral-200 p-2.5">
               <div className="flex items-start justify-between">
                 <div><div className="text-sm font-bold text-neutral-700">나비</div><div className="mt-0.5 text-sm text-neutral-600">10/02–10/04 · 돌봄자 미정</div></div>
                 <Tag label="예정" />
