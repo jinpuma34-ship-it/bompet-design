@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
-import { MobilePreviewPage, DesktopEmbeddedScreen, WireframeCaption, Btn, Tag, type PreviewPet, examplePets, SchedulePreview, emptyHomeNumber, FirstCareSchedule, SavedCareSchedules, petScheduleExamples, previewFocus, commonScreens, LoginForm, exceptionScreens, addedScreens, ExceptionPreviewPicker, type WebPage, type SharedStep, type WebScreen, WebPetRegistration, WebSecondaryPage } from "./shared";
+import { Logo, MobilePreviewPage, DesktopEmbeddedScreen, WireframeCaption, Btn, Tag, type PreviewPet, examplePets, SchedulePreview, emptyHomeNumber, FirstCareSchedule, SavedCareSchedules, petScheduleExamples, previewFocus, commonScreens, LoginForm, exceptionScreens, addedScreens, ExceptionPreviewPicker, type WebPage, type SharedStep, type WebScreen, WebPetRegistration, WebSecondaryPage } from "./shared";
 import { Wireframes } from "./mobile";
 export const webNavItems: Array<[WebPage, string]> = [
     ["dashboard", "대시보드"],
@@ -97,19 +97,19 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
 
   const loginWireframe = (
         <div className="grid min-h-[600px] overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm md:grid-cols-[1.05fr_0.95fr]">
-          <div className="flex flex-col justify-between gap-6 bg-neutral-700 p-5 text-white sm:p-10">
+          <div className="flex flex-col justify-between gap-6 bg-linear-to-b from-primary-5 to-primary-7 p-5 text-white sm:p-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-base font-black text-neutral-700">B</div>
-              <div><div className="text-base font-bold">봄펫</div><div className="text-sm text-neutral-300">보호자 웹</div></div>
+              <Logo variant="splash" size={72} />
+              <div><div className="text-base font-bold" style={{ fontFamily: "'TmoneyRoundWind', sans-serif" }}>봄펫</div><div className="text-sm text-primary-1">보호자 웹</div></div>
             </div>
             <div>
               <div className="text-3xl font-bold leading-tight">소중한 반려동물의<br />돌봄을 한눈에 확인하세요</div>
-              <div className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-300">모바일과 같은 계정으로 돌봄 일정, 일지, 반려동물 정보와 공유 링크를 관리할 수 있어요.</div>
+              <div className="mt-4 max-w-sm text-sm leading-relaxed text-primary-1">모바일과 같은 계정으로 돌봄 일정, 일지, 반려동물 정보와 공유 링크를 관리할 수 있어요.</div>
               <div className="mt-8 grid grid-cols-2 gap-3">
                 {["돌봄 일정", "돌봄 일지", "반려동물 정보", "공유 링크"].map((item) => <div key={item} className="rounded-xl border border-white/20 bg-white/5 p-3 text-sm font-semibold">{item}</div>)}
               </div>
             </div>
-            <div className="text-sm text-neutral-600">Bompet · 반려동물 돌봄 정보 서비스</div>
+            <div className="text-sm text-primary-1">Bompet · 반려동물 돌봄 정보 서비스</div>
           </div>
           <div className="flex items-center justify-center p-5 sm:p-10">
             <div className="w-full max-w-sm">
@@ -138,9 +138,9 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
       <div className="flex min-h-[720px] flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm md:flex-row">
         <aside className={caregiverView ? "hidden" : "flex shrink-0 flex-col border-b border-neutral-200 bg-neutral-50 p-4 md:w-52 md:border-r md:border-b-0"}>
           <div className="flex items-center gap-2 border-b border-neutral-200 pb-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary-6 text-xs font-black text-on-primary">B</div>
+            <Logo size={48} />
             <div>
-              <div className="text-sm font-bold text-neutral-700">봄펫</div>
+              <div className="text-sm font-bold text-neutral-700" style={{ fontFamily: "'TmoneyRoundWind', sans-serif" }}>봄펫</div>
               <div className="text-sm text-neutral-600">보호자 웹</div>
             </div>
           </div>

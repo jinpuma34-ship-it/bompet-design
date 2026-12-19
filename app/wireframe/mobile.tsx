@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
-import { MobilePreviewPage, DesktopEmbeddedScreen, Screen, PhoneBar, Bar, Placeholder, Btn, CareLinkActions, Tag, Row, CheckItem, CareTask, PlainCareItem, UrgentCareCallout, CareContactFields, SectionLabel, ScheduleSteps, CareDateChips, SectionGroup, type PreviewPet, type PreviewSchedule, examplePets, PetProfileLine, SchedulePreview, emptyHomeNumber, schedulePeriod, previewDateAfter, FirstCareSchedule, SavedCareSchedules, petScheduleExamples, previewFocus, commonScreens, guardianSections, LoginForm, MobilePetSchedules, exceptionScreens, addedScreens, previewInput, exampleCareTasks, PasswordResetPreview, WebPetRegistration, WebSecondaryPage } from "./shared";
+import { Logo, MobilePreviewPage, DesktopEmbeddedScreen, Screen, PhoneBar, Bar, Placeholder, Btn, CareLinkActions, Tag, Row, CheckItem, CareTask, PlainCareItem, UrgentCareCallout, CareContactFields, SectionLabel, ScheduleSteps, CareDateChips, SectionGroup, type PreviewPet, type PreviewSchedule, examplePets, PetProfileLine, SchedulePreview, emptyHomeNumber, schedulePeriod, previewDateAfter, FirstCareSchedule, SavedCareSchedules, petScheduleExamples, previewFocus, commonScreens, guardianSections, LoginForm, MobilePetSchedules, exceptionScreens, addedScreens, previewInput, exampleCareTasks, PasswordResetPreview, WebPetRegistration, WebSecondaryPage } from "./shared";
 export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet, onDraftPet }: { careVariant: "checkbox" | "no-checkbox"; pets: PreviewPet[]; onNavigate?: (page: string) => void; onRegister?: (pet: PreviewPet) => void; draftPet?: string; onDraftPet?: (name: string) => void }) {
   const session = useContext(SchedulePreview);
   const [openConfirm, setOpenConfirm] = useState<"daily-detail" | "care-detail" | null>(null);
@@ -59,11 +59,12 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
     <div className={embedded ? "w-full" : onNavigate ? "mx-auto py-6" : "mx-auto max-w-[1400px] px-4 py-10 sm:px-8"}>
       <SectionGroup title="공통 — 온보딩 & 인증">
         <Screen label="스플래시" number="A-01">
+          <div className="flex flex-1 flex-col bg-linear-to-b from-primary-5 to-primary-7">
           <PhoneBar />
           <div className="flex flex-col items-center justify-center flex-1 gap-4 px-6">
-            <div className="w-16 h-16 bg-neutral-200 rounded-2xl flex items-center justify-center"><div className="text-2xl font-black text-neutral-400">B</div></div>
-            <div className="text-sm font-bold text-neutral-700">봄펫</div>
-            <div className="text-center text-sm text-neutral-600">돌봄 정보는 링크 하나로,<br />내 반려동물을 안심하고 맡기세요</div>
+            <Logo variant="splash" size={176} />
+            <div className="text-center text-sm font-semibold text-on-primary">돌봄 정보는 링크 하나로,<br />내 반려동물을 안심하고 맡기세요</div>
+          </div>
           </div>
         </Screen>
         <Screen label={commonScreens["A-02"]} number="A-02">
@@ -375,7 +376,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="링크 접속 — 로딩" number="C-01">
           <PhoneBar />
           <div className="flex flex-col items-center justify-center flex-1 gap-4 px-5">
-            <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-xl font-black text-neutral-400">B</div>
+            <Logo size={112} />
             <div className="text-sm text-neutral-500 text-center">돌봄 일정을<br />불러오는 중...</div>
             <div className="w-8 h-8 border-2 border-neutral-300 border-t-neutral-600 rounded-full" />
           </div>
