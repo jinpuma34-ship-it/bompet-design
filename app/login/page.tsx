@@ -13,15 +13,19 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   // 이미 로그인했다면 홈으로 보낸다.
   useEffect(() => {
     if (ready && user) router.replace("/guardian");
   }, [ready, user, router]);
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const result = login(email, password);
+    setBusy(true);
+    setError("");
+    const result = await login(email, password);
+    setBusy(false);
     if (!result.ok) return setError(result.message);
     router.replace("/guardian");
   }
@@ -58,8 +62,8 @@ export default function LoginPage() {
             invalid={Boolean(error)}
           />
         </Field>
-        <Button type="submit" disabled={!email || !password}>
-          로그인
+        <Button type="submit" disabled={!email || !password || busy}>
+          {busy ? "로그인 중..." : "로그인"}
         </Button>
       </form>
 

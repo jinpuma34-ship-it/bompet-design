@@ -10,14 +10,23 @@ export default function SignupPage() {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", passwordConfirm: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((current) => ({ ...current, [key]: e.target.value }));
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const result = signup(form);
-    if (!result.ok) return setErrors(result.errors);
+    setBusy(true);
+    setMessage("");
+    setErrors({});
+    const result = await signup(form);
+    setBusy(false);
+    if (!result.ok) {
+      setErrors(result.errors);
+      return setMessage(result.message ?? "");
+    }
     router.replace("/guardian");
   }
 
@@ -42,8 +51,13 @@ export default function SignupPage() {
         <Field label="전화번호" error={errors.phone}>
           <Input type="tel" autoComplete="tel" placeholder="010-0000-0000" value={form.phone} onChange={set("phone")} invalid={Boolean(errors.phone)} />
         </Field>
-        <Button type="submit" className="mt-2">
-          가입 완료
+        {message && (
+          <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+            {message}
+          </p>
+        )}
+        <Button type="submit" className="mt-2" disabled={busy}>
+          {busy ? "가입 중..." : "가입 완료"}
         </Button>
       </form>
 
