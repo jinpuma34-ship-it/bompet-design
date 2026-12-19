@@ -69,8 +69,8 @@ export const CorporatePreview = createContext(false);
 export function WireframeCaption({ number, label, device }: { number: string; label: string; device: string }) {
   return (
     <div className="grid justify-items-center gap-2 text-center">
-      <div className="font-mono text-xs uppercase tracking-widest text-gray-600">{number} · {device}</div>
-      <h2 tabIndex={-1} data-screen-heading className="scroll-mt-32 text-sm font-semibold text-gray-700">{label}</h2>
+      <div className="font-mono text-xs uppercase tracking-widest text-neutral-600">{number} · {device}</div>
+      <h2 tabIndex={-1} data-screen-heading className="scroll-mt-32 text-sm font-semibold text-neutral-700">{label}</h2>
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function Screen({ label, number, children }: { label: string; number: str
   return (
     <div className={`@container flex w-full min-w-0 flex-col items-center gap-2 ${page ? "max-w-[360px]" : "max-w-[280px]"}`}>
       <WireframeCaption number={number} label={label} device="모바일" />
-      <div className="relative flex min-h-[219.2cqw] w-full flex-col overflow-hidden rounded-2xl border-2 border-gray-300 bg-white text-sm shadow-sm">
+      <div className="relative flex min-h-[219.2cqw] w-full flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white text-sm shadow-sm">
         <MobileFrameScreen.Provider value={number}>{children}</MobileFrameScreen.Provider>
       </div>
     </div>
@@ -96,9 +96,9 @@ export function PhoneBar() {
   if (useContext(DesktopEmbeddedScreen)) return null;
   return (
     <div className="flex justify-between items-center px-4 py-2 shrink-0">
-      <div className="text-xs text-gray-600">9:41</div>
+      <div className="text-xs text-neutral-600">9:41</div>
       <div className="flex gap-1 items-center">
-        <div className="w-3 h-1.5 border border-gray-300 rounded-sm"><div className="w-2 h-full bg-gray-300 rounded-sm"></div></div>
+        <div className="w-3 h-1.5 border border-neutral-300 rounded-sm"><div className="w-2 h-full bg-neutral-300 rounded-sm"></div></div>
       </div>
     </div>
   );
@@ -116,21 +116,21 @@ export function Bar({ title, mobileOnly = false }: { title: string; mobileOnly?:
     </svg>
   );
   return (
-    <div className={`flex shrink-0 items-center border-b border-gray-100 ${showBack ? "min-h-11 gap-1 px-1" : "px-4 py-2"}`}>
+    <div className={`flex shrink-0 items-center border-b border-neutral-100 ${showBack ? "min-h-11 gap-1 px-1" : "px-4 py-2"}`}>
       {showBack && (onBack ? (
-        <button type="button" aria-label="뒤로 가기" onClick={onBack} className={`grid size-11 shrink-0 place-items-center rounded-lg text-gray-700 hover:bg-gray-100 ${previewFocus}`}>{backIcon}</button>
-      ) : <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center text-gray-700">{backIcon}</span>)}
-      <div className="text-sm font-bold text-gray-700">{title}</div>
+        <button type="button" aria-label="뒤로 가기" onClick={onBack} className={`grid size-11 shrink-0 place-items-center rounded-lg text-neutral-700 hover:bg-neutral-100 ${previewFocus}`}>{backIcon}</button>
+      ) : <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center text-neutral-700">{backIcon}</span>)}
+      <div className="text-sm font-bold text-neutral-700">{title}</div>
     </div>
   );
 }
 
 export function Placeholder({ h = "h-8", className = "" }: { h?: string; className?: string }) {
-  return <div className={`bg-gray-100 rounded ${h} ${className}`} />;
+  return <div className={`bg-neutral-100 rounded ${h} ${className}`} />;
 }
 
 export function Btn({ label, filled = false, onClick }: { label: string; filled?: boolean; onClick?: () => void }) {
-  const colors = filled ? "bg-gray-700 text-white" : "border border-gray-300 text-gray-700";
+  const colors = filled ? "bg-primary-6 text-on-primary" : "border border-neutral-300 text-neutral-700";
   if (onClick) {
     return <button type="button" onClick={onClick} className={`min-h-11 w-full rounded-lg px-3 py-2 text-sm font-semibold ${colors} ${previewFocus}`}>{label}</button>;
   }
@@ -140,9 +140,9 @@ export function Btn({ label, filled = false, onClick }: { label: string; filled?
 }
 
 export function AccountTextAction({ label, onClick }: { label: string; onClick?: () => void }) {
-  const classes = "inline-flex min-h-11 items-center px-2 text-sm text-gray-700 underline underline-offset-4";
+  const classes = "inline-flex min-h-11 items-center px-2 text-sm text-neutral-700 underline underline-offset-4";
   return onClick
-    ? <button type="button" onClick={onClick} className={`${classes} hover:text-gray-900 ${previewFocus}`}>{label}</button>
+    ? <button type="button" onClick={onClick} className={`${classes} hover:text-neutral-900 ${previewFocus}`}>{label}</button>
     : <span className={classes}>{label}</span>;
 }
 
@@ -151,9 +151,9 @@ export function CareLinkActions({ link, onOpenCare }: { link: string; onOpenCare
   const interactive = Boolean(onOpenCare);
   return (
     <div className="grid w-full gap-3">
-      <div className="flex min-w-0 items-center rounded-lg border border-gray-200 bg-gray-50 pl-3 text-gray-700">
+      <div className="flex min-w-0 items-center rounded-lg border border-neutral-200 bg-neutral-50 pl-3 text-neutral-700">
         <span className="min-w-0 flex-1 break-all py-2 text-xs">{link}</span>
-        <button type="button" disabled={!interactive} aria-label="링크 복사" title="링크 복사" className={`grid size-11 shrink-0 place-items-center rounded-lg enabled:hover:bg-gray-100 ${previewFocus}`} onClick={async () => {
+        <button type="button" disabled={!interactive} aria-label="링크 복사" title="링크 복사" className={`grid size-11 shrink-0 place-items-center rounded-lg enabled:hover:bg-neutral-100 ${previewFocus}`} onClick={async () => {
           try {
             await navigator.clipboard.writeText(link);
             setFeedback("예시 링크를 복사했어요.");
@@ -171,21 +171,21 @@ export function CareLinkActions({ link, onOpenCare }: { link: string; onOpenCare
         <Btn label="카카오톡 공유" onClick={interactive ? () => setFeedback("카카오톡 메시지는 미리보기에서 전송되지 않아요.") : undefined} />
         <Btn label="문자로 공유" onClick={interactive ? () => setFeedback("문자 메시지는 미리보기에서 전송되지 않아요.") : undefined} />
       </div>
-      {interactive && <p role="status" className="text-sm text-gray-700 empty:hidden">{feedback}</p>}
+      {interactive && <p role="status" className="text-sm text-neutral-700 empty:hidden">{feedback}</p>}
     </div>
   );
 }
 
 export function Tag({ label }: { label: string }) {
   const corporate = useContext(CorporatePreview);
-  return <div className={`rounded bg-gray-100 px-2 py-0.5 ${corporate ? "text-[9px] text-gray-500" : "w-fit max-w-full shrink-0 text-xs text-gray-700"}`}>{label}</div>;
+  return <div className={`rounded bg-neutral-100 px-2 py-0.5 ${corporate ? "text-[9px] text-neutral-500" : "w-fit max-w-full shrink-0 text-xs text-neutral-700"}`}>{label}</div>;
 }
 
 export function Row({ label, value }: { label: string; value?: string }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-2 border-b border-gray-100 py-1.5 last:border-0">
-      <span className="text-sm text-gray-600">{label}</span>
-      <span className="text-right text-sm break-words text-gray-700">{value || "—"}</span>
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-2 border-b border-neutral-100 py-1.5 last:border-0">
+      <span className="text-sm text-neutral-600">{label}</span>
+      <span className="text-right text-sm break-words text-neutral-700">{value || "—"}</span>
     </div>
   );
 }
@@ -193,13 +193,13 @@ export function Row({ label, value }: { label: string; value?: string }) {
 export function CheckItem({ label, done = false, time, photoAttach = false }: { label: string; done?: boolean; time?: string; photoAttach?: boolean }) {
   return (
     <div className="flex items-center gap-2 py-1">
-      <div className={`w-3.5 h-3.5 rounded border ${done ? "bg-gray-600 border-gray-600" : "border-gray-300"} shrink-0 flex items-center justify-center`}>
+      <div className={`w-3.5 h-3.5 rounded border ${done ? "bg-primary-6 border-primary-6" : "border-neutral-300"} shrink-0 flex items-center justify-center`}>
         {done && <svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.2" strokeLinecap="round"/></svg>}
       </div>
-      <span className={`min-w-0 flex-1 break-words text-sm text-gray-600 ${done ? "line-through" : ""}`}>{label}</span>
-      {time && <span className="shrink-0 text-xs text-gray-600">{time}</span>}
+      <span className={`min-w-0 flex-1 break-words text-sm text-neutral-600 ${done ? "line-through" : ""}`}>{label}</span>
+      {time && <span className="shrink-0 text-xs text-neutral-600">{time}</span>}
       {photoAttach && (
-        <div className="flex shrink-0 items-center gap-1 rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-600">
+        <div className="flex shrink-0 items-center gap-1 rounded border border-neutral-200 px-1.5 py-0.5 text-xs text-neutral-600">
           <svg width="8" height="7" viewBox="0 0 8 7" fill="none" aria-hidden="true">
             <path d="M1 2.2H2L2.6 1H5.4L6 2.2H7V6H1V2.2Z" stroke="currentColor" strokeWidth="0.8" strokeLinejoin="round" />
             <circle cx="4" cy="4" r="1.1" stroke="currentColor" strokeWidth="0.8" />
@@ -213,19 +213,19 @@ export function CheckItem({ label, done = false, time, photoAttach = false }: { 
 
 export function CareTask({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-1 border-b border-gray-100 last:border-0 py-1">
-      <span className="min-w-0 flex-1 break-words text-sm text-gray-600">{label}</span>
-      <div className="rounded border border-gray-200 px-1.5 py-0.5 text-sm text-gray-600">시간 입력</div>
-      <div className="rounded border border-gray-200 px-1.5 py-0.5 text-sm text-gray-600">삭제</div>
+    <div className="flex items-center gap-1 border-b border-neutral-100 last:border-0 py-1">
+      <span className="min-w-0 flex-1 break-words text-sm text-neutral-600">{label}</span>
+      <div className="rounded border border-neutral-200 px-1.5 py-0.5 text-sm text-neutral-600">시간 입력</div>
+      <div className="rounded border border-neutral-200 px-1.5 py-0.5 text-sm text-neutral-600">삭제</div>
     </div>
   );
 }
 
 export function PlainCareItem({ label }: { label: string }) {
   return (
-    <div className="flex items-start gap-2 border-b border-gray-100 py-1.5 last:border-0">
-      <div className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gray-400" />
-      <span className="text-sm text-gray-600">{label}</span>
+    <div className="flex items-start gap-2 border-b border-neutral-100 py-1.5 last:border-0">
+      <div className="mt-1 h-1 w-1 shrink-0 rounded-full bg-neutral-400" />
+      <span className="text-sm text-neutral-600">{label}</span>
     </div>
   );
 }
@@ -235,14 +235,14 @@ export function UrgentCareCallout() {
 
   return (
     <div className="grid gap-2 pt-1">
-      <p className="text-sm text-gray-600">긴급한 경우 보호자에게 전화해 주세요.</p>
-      <button type="button" onClick={() => setShowPreview((visible) => !visible)} aria-expanded={showPreview} aria-controls="care-call-preview" className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-2 py-2 text-sm font-semibold text-gray-700 ${previewFocus}`}>
+      <p className="text-sm text-neutral-600">긴급한 경우 보호자에게 전화해 주세요.</p>
+      <button type="button" onClick={() => setShowPreview((visible) => !visible)} aria-expanded={showPreview} aria-controls="care-call-preview" className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-2 py-2 text-sm font-semibold text-neutral-700 ${previewFocus}`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0">
           <path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-1.5 2.5a12 12 0 0 1-7-7L10 8 8 3Z" />
         </svg>
         보호자에게 전화 걸기
       </button>
-      <div id="care-call-preview" role="status" className="text-sm text-gray-600 empty:hidden">
+      <div id="care-call-preview" role="status" className="text-sm text-neutral-600 empty:hidden">
         {showPreview && "실제 서비스에서는 보호자 번호로 전화 앱이 열립니다. 미리보기에서는 전화가 걸리지 않아요."}
       </div>
     </div>
@@ -253,25 +253,25 @@ export function CareContactFields() {
   return (
     <>
       <SectionLabel label="문의사항" />
-      <div className="min-h-10 rounded-lg border border-gray-200 bg-gray-50 p-2 text-sm text-gray-600">
+      <div className="min-h-10 rounded-lg border border-neutral-200 bg-neutral-50 p-2 text-sm text-neutral-600">
         문의 사항이 있다면 적어주세요
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm">
-        <span className="text-gray-600">보호자 전화번호</span>
-        <span className="font-semibold text-gray-600">010-1234-5678</span>
+        <span className="text-neutral-600">보호자 전화번호</span>
+        <span className="font-semibold text-neutral-600">010-1234-5678</span>
       </div>
     </>
   );
 }
 
 export function SectionLabel({ label }: { label: string }) {
-  return <div className="text-sm font-bold text-gray-600 uppercase tracking-wider mt-2 mb-1">{label}</div>;
+  return <div className="text-sm font-bold text-neutral-600 uppercase tracking-wider mt-2 mb-1">{label}</div>;
 }
 
 export function ScheduleSteps({ current }: { current: number }) {
   return <ol className="mb-1 grid grid-cols-4 gap-1 text-center text-xs font-semibold">
     {["기간", "할 일", "주의사항", "확인"].map((label, index) => (
-      <li key={label} aria-current={index === current ? "step" : undefined} className={`rounded py-1 ${index === current ? "bg-gray-700 text-white" : "bg-gray-100 text-gray-700"}`}>{label}</li>
+      <li key={label} aria-current={index === current ? "step" : undefined} className={`rounded py-1 ${index === current ? "bg-primary-6 text-on-primary" : "bg-neutral-100 text-neutral-700"}`}>{label}</li>
     ))}
   </ol>;
 }
@@ -279,7 +279,7 @@ export function ScheduleSteps({ current }: { current: number }) {
 export function CareDateChips() {
   return <div className="flex flex-wrap gap-1 text-xs font-semibold">
     {["9/24(화)", "9/25(수)", "9/26(목)"].map((date, index) => (
-      <span key={date} className={`rounded-lg px-2 py-1 ${index === 0 ? "bg-gray-700 text-white" : "bg-gray-100 text-gray-700"}`}>{date}</span>
+      <span key={date} className={`rounded-lg px-2 py-1 ${index === 0 ? "bg-primary-6 text-on-primary" : "bg-neutral-100 text-neutral-700"}`}>{date}</span>
     ))}
   </div>;
 }
@@ -289,8 +289,8 @@ export function SectionGroup({ title, children }: { title: string; children: Rea
   return (
     <div className="mb-16">
       <div className="flex items-center gap-3 mb-6">
-        <div className="text-sm font-bold text-gray-700">{title}</div>
-        <div className="flex-1 h-px bg-gray-200" />
+        <div className="text-sm font-bold text-neutral-700">{title}</div>
+        <div className="flex-1 h-px bg-neutral-200" />
       </div>
       <div className="flex flex-wrap gap-8">{children}</div>
     </div>
@@ -320,7 +320,7 @@ export function PetAvatar({ photo, name, large = false, showExample = false }: {
   const src = photo ? url : showExample && !exampleFailed ? examplePetPhoto : null;
 
   return (
-    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-full border border-gray-300 bg-gray-100 text-gray-600 ${large ? "size-16" : "size-10"}`}>
+    <span className={`grid shrink-0 place-items-center overflow-hidden rounded-full border border-neutral-300 bg-neutral-100 text-neutral-600 ${large ? "size-16" : "size-10"}`}>
       {src ? <img src={src} alt={name ? `${name} 프로필 사진` : "선택한 반려동물 사진"} className="size-full object-cover" onError={() => photo ? setUrl(null) : setExampleFailed(true)} /> : (
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-5">
           <rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="9" r="1.5" /><path d="m3 17 4-4 3 3 5-6 6 7" />
@@ -335,8 +335,8 @@ export function PetProfileLine({ pet }: { pet: PreviewPet }) {
     <span className="flex min-w-0 items-center gap-2.5 text-sm">
       <PetAvatar photo={pet.photo} name={pet.name} />
       <span className="min-w-0 break-words">
-        <strong className="block text-gray-800">{pet.name}</strong>
-        <span className="block text-gray-600">{pet.kind} · {pet.breed} · {pet.age}</span>
+        <strong className="block text-neutral-900">{pet.name}</strong>
+        <span className="block text-neutral-600">{pet.kind} · {pet.breed} · {pet.age}</span>
       </span>
     </span>
   );
@@ -359,14 +359,14 @@ export function previewDateAfter(days: number) {
 
 export function FirstCareSchedule({ pet, onCreate, onRegister }: { pet?: PreviewPet; onCreate?: () => void; onRegister?: () => void }) {
   return (
-    <section className="grid min-h-64 content-center justify-items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-5 text-center">
-      <div className="grid size-12 place-items-center rounded-xl border border-gray-200 bg-white text-gray-700">
+    <section className="grid min-h-64 content-center justify-items-center gap-3 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-5 text-center">
+      <div className="grid size-12 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-700">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
           <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />
         </svg>
       </div>
-      <h3 className="text-base font-bold text-gray-800">{pet ? "아직 돌봄 일정이 없어요" : "봄펫이 처음이신가요?"}</h3>
-      <p className="max-w-xs text-sm text-gray-600">{pet ? `${pet.name}의 첫 돌봄 일정을 만들어보세요.` : "반려동물을 먼저 등록해보세요!"}</p>
+      <h3 className="text-base font-bold text-neutral-900">{pet ? "아직 돌봄 일정이 없어요" : "봄펫이 처음이신가요?"}</h3>
+      <p className="max-w-xs text-sm text-neutral-600">{pet ? `${pet.name}의 첫 돌봄 일정을 만들어보세요.` : "반려동물을 먼저 등록해보세요!"}</p>
       <div className="mt-1 w-full max-w-xs">
         <Btn label={pet ? "첫 돌봄 일정 만들기" : "반려동물 추가"} filled onClick={pet ? onCreate : onRegister} />
       </div>
@@ -378,13 +378,13 @@ export function SavedCareSchedules({ schedules }: { schedules: PreviewSchedule[]
   return (
     <ul className="grid gap-2">
       {schedules.map((schedule) => (
-        <li key={schedule.id} className="rounded-xl border border-gray-200 bg-white p-3 text-sm text-gray-700">
+        <li key={schedule.id} className="rounded-xl border border-neutral-200 bg-white p-3 text-sm text-neutral-700">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong className="min-w-0 break-words">{schedule.pet} 돌봄</strong>
             <Tag label="등록 완료" />
           </div>
           <p className="mt-2">{schedulePeriod(schedule)}</p>
-          <p className="mt-1 text-gray-600">하루 할 일 {schedule.tasks.length}개 · 공유 링크 생성됨</p>
+          <p className="mt-1 text-neutral-600">하루 할 일 {schedule.tasks.length}개 · 공유 링크 생성됨</p>
         </li>
       ))}
     </ul>
@@ -397,7 +397,7 @@ export const petScheduleExamples = [
   { period: "8/10–8/12", pets: ["코코"], status: "완료", carer: "이도현" },
 ];
 
-export const previewFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-700";
+export const previewFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-8";
 
 export const commonScreens = {
   "A-02": "로그인", "A-03": "회원가입", "A-04": "회원가입 성공 모달",
@@ -447,7 +447,7 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
 
   return (
     <>
-      <form className="grid gap-3 text-sm text-gray-700" onSubmit={(event) => {
+      <form className="grid gap-3 text-sm text-neutral-700" onSubmit={(event) => {
         event.preventDefault();
         if (!onLogin || isLocked) return;
         if (identifier.trim().toLowerCase() === previewLoginAccount.identifier && password === previewLoginAccount.password) {
@@ -465,7 +465,7 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
           passwordField.current?.focus();
         }
       }}>
-        {onLogin && <div className="flex flex-wrap items-center justify-between gap-x-2 rounded-lg bg-gray-50 px-3 py-1">
+        {onLogin && <div className="flex flex-wrap items-center justify-between gap-x-2 rounded-lg bg-neutral-50 px-3 py-1">
           <span>실제 계정 정보는 입력하지 마세요.</span>
           <AccountTextAction label="예시 계정 입력" onClick={() => {
             setIdentifier(previewLoginAccount.identifier);
@@ -485,15 +485,15 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
           {showError && <p id={errorId} role={onLogin ? "alert" : undefined} className="text-sm text-red-800">{loginMismatchMessage}</p>}
           <div className="text-right"><AccountTextAction label="비밀번호 찾기" onClick={onReset} /></div>
         </div>
-        {isLocked && <p className="text-sm text-gray-700">로그인은 {secondsLeft}초 후에 다시 시도할 수 있어요.</p>}
-        {onLogin ? <button type="submit" aria-disabled={isLocked} className={`min-h-11 rounded-lg bg-gray-700 px-3 py-2 text-sm font-semibold text-white aria-disabled:bg-gray-600 ${previewFocus}`}>로그인</button> : <Btn label="로그인" filled />}
-        <div className="flex items-center gap-3 text-sm text-gray-600">
-          <span className="h-px flex-1 bg-gray-200" />
+        {isLocked && <p className="text-sm text-neutral-700">로그인은 {secondsLeft}초 후에 다시 시도할 수 있어요.</p>}
+        {onLogin ? <button type="submit" aria-disabled={isLocked} className={`min-h-11 rounded-lg bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 py-2 text-sm font-semibold text-on-primary aria-disabled:bg-neutral-100 aria-disabled:text-neutral-500 ${previewFocus}`}>로그인</button> : <Btn label="로그인" filled />}
+        <div className="flex items-center gap-3 text-sm text-neutral-600">
+          <span className="h-px flex-1 bg-neutral-200" />
           또는
-          <span className="h-px flex-1 bg-gray-200" />
+          <span className="h-px flex-1 bg-neutral-200" />
         </div>
         <Btn label="카카오로 시작하기" />
-        <div className="flex flex-wrap items-center justify-center text-center text-sm text-gray-600">
+        <div className="flex flex-wrap items-center justify-center text-center text-sm text-neutral-600">
           <span>계정이 없으신가요?</span>
           <AccountTextAction label="회원가입" onClick={onSignUp} />
         </div>
@@ -504,9 +504,9 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
           aria-labelledby={dialogTitleId}
           aria-describedby={dialogDescriptionId}
           onClose={() => passwordField.current?.focus()}
-          className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-700 shadow-xl backdrop:bg-black/40"
+          className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm rounded-2xl border border-neutral-200 bg-white p-5 text-sm text-neutral-700 shadow-xl backdrop:bg-black/40"
         >
-          <h3 id={dialogTitleId} className="text-lg font-bold text-gray-900">로그인에 여러 번 실패했어요</h3>
+          <h3 id={dialogTitleId} className="text-lg font-bold text-neutral-900">로그인에 여러 번 실패했어요</h3>
           <p id={dialogDescriptionId} className="mt-2 leading-relaxed">혹시 비밀번호를 잊으셨나요? 비밀번호를 재설정할 수 있어요.</p>
           <p className="mt-2">{isLocked ? `로그인은 ${secondsLeft}초 후에 다시 시도할 수 있어요.` : "이제 다시 로그인할 수 있어요."}</p>
           <div className="mt-5 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2">
@@ -521,9 +521,9 @@ export function LoginForm({ onLogin, onSignUp, onReset }: { onLogin?: () => void
 
 export function PetScheduleFilter({ pets, selected, onChange }: { pets: PreviewPet[]; selected: string; onChange: (value: string) => void }) {
   return (
-    <label className="grid gap-1 text-sm font-semibold text-gray-700">
+    <label className="grid gap-1 text-sm font-semibold text-neutral-700">
       등록된 반려동물
-      <select className={`min-h-11 w-full rounded-lg border border-gray-400 bg-white px-2 text-sm ${previewFocus}`} value={selected} onChange={(event) => onChange(event.target.value)}>
+      <select className={`min-h-11 w-full rounded-lg border border-neutral-400 bg-white px-2 text-sm ${previewFocus}`} value={selected} onChange={(event) => onChange(event.target.value)}>
         <option value="">전체 반려동물</option>
         {["코코", "구피", "나비"].map((name) => <option key={name} value={name}>{name}</option>)}
         {pets.map((pet) => <option key={pet.id} value={pet.id}>{pet.name} · {pet.kind}</option>)}
@@ -544,13 +544,13 @@ export function MobilePetSchedules({ pets, onCreate, onProgress }: { pets: Previ
       <div id="mobile-pet-schedules" tabIndex={-1} className="flex flex-1 scroll-mt-24 flex-col gap-3 px-4 py-3">
         <Btn label="+ 새 돌봄 일정" filled onClick={onCreate} />
         <PetScheduleFilter pets={pets} selected={selected} onChange={setSelected} />
-        <p role="status" className="text-sm text-gray-600">{(saved ?? schedules).length ? `돌봄 일정 ${(saved ?? schedules).length}건` : "아직 등록된 돌봄 일정이 없어요."}</p>
+        <p role="status" className="text-sm text-neutral-600">{(saved ?? schedules).length ? `돌봄 일정 ${(saved ?? schedules).length}건` : "아직 등록된 돌봄 일정이 없어요."}</p>
         {saved ? <SavedCareSchedules schedules={saved} /> : schedules.map((item) => (
-          <details key={item.period} className="rounded-lg border border-gray-300 bg-gray-50 px-2">
-            <summary className={`min-h-11 cursor-pointer rounded py-2 text-sm font-semibold text-gray-800 ${previewFocus}`}>
+          <details key={item.period} className="rounded-lg border border-neutral-300 bg-neutral-50 px-2">
+            <summary className={`min-h-11 cursor-pointer rounded py-2 text-sm font-semibold text-neutral-900 ${previewFocus}`}>
               {item.period} · {item.status}
             </summary>
-            <div className="pb-3 text-sm text-gray-700">
+            <div className="pb-3 text-sm text-neutral-700">
               <div>반려동물: {item.pets.join(" · ")}</div>
               <div>돌봄자: {item.carer}</div>
               {item.status === "진행 중" && <div className="mt-2"><Btn label="진행 현황 보기" onClick={onProgress} /></div>}
@@ -581,18 +581,18 @@ export const addedScreens = {
   "C-A03": ["돌봄 완료 — 돌봄자", "완료 내역과 다음 일정을 확인합니다."],
 } as const;
 export type AddedScreen = keyof typeof addedScreens;
-export const previewInput = `min-h-11 w-full min-w-0 rounded-md border border-gray-400 bg-white px-2.5 py-1.5 text-sm leading-5 font-normal text-gray-800 placeholder:text-gray-600 ${previewFocus}`;
+export const previewInput = `min-h-11 w-full min-w-0 rounded-md border border-neutral-400 bg-white px-2.5 py-1.5 text-sm leading-5 font-normal text-neutral-900 placeholder:text-neutral-600 ${previewFocus}`;
 export const exampleCareTasks = ["아침 사료 급여 (200g)", "저녁 사료 급여", "산책 30분", "심장사상충약 투약"];
 
 export function PasswordResetPreview({ onBack }: { onBack?: () => void }) {
   const [confirmed, setConfirmed] = useState(false);
   return (
-    <form className="grid max-w-sm gap-3 p-4 text-sm text-gray-700" onSubmit={(event) => { event.preventDefault(); setConfirmed(true); }}>
+    <form className="grid max-w-sm gap-3 p-4 text-sm text-neutral-700" onSubmit={(event) => { event.preventDefault(); setConfirmed(true); }}>
       <p>가입한 이메일로 비밀번호 재설정 안내를 받는 흐름입니다. 실제 이메일은 전송되지 않습니다.</p>
-      {confirmed ? <p role="status" className="rounded-lg bg-gray-100 p-3">재설정 안내 요청을 확인했습니다. 실제 메일은 발송되지 않았습니다.</p> : (
+      {confirmed ? <p role="status" className="rounded-lg bg-neutral-100 p-3">재설정 안내 요청을 확인했습니다. 실제 메일은 발송되지 않았습니다.</p> : (
         <>
           <label className="grid gap-1 font-semibold">가입 이메일<input className={previewInput} type="email" required disabled={!onBack} placeholder="pet@example.com" /></label>
-          {onBack ? <button type="submit" className={`min-h-11 rounded-lg bg-gray-700 px-3 font-bold text-white ${previewFocus}`}>재설정 안내 요청</button> : <Btn label="재설정 안내 요청" filled />}
+          {onBack ? <button type="submit" className={`min-h-11 rounded-lg bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-3 font-bold text-on-primary ${previewFocus}`}>재설정 안내 요청</button> : <Btn label="재설정 안내 요청" filled />}
         </>
       )}
       <Btn label="로그인으로 돌아가기" onClick={onBack} />
@@ -602,12 +602,12 @@ export function PasswordResetPreview({ onBack }: { onBack?: () => void }) {
 
 export function ExceptionPreviewPicker({ onOpen }: { onOpen: (page: ExceptionScreen) => void }) {
   return (
-    <label className="mx-auto grid w-full max-w-xs gap-1 text-sm font-semibold text-gray-700">
+    <label className="mx-auto grid w-full max-w-xs gap-1 text-sm font-semibold text-neutral-700">
       예외 상황 미리보기
       <select value="" onChange={(event) => {
         const page = event.target.value;
         if (Object.prototype.hasOwnProperty.call(exceptionScreens, page)) onOpen(page as ExceptionScreen);
-      }} className={`min-h-11 min-w-0 rounded-lg border border-gray-400 bg-white px-2 ${previewFocus}`}>
+      }} className={`min-h-11 min-w-0 rounded-lg border border-neutral-400 bg-white px-2 ${previewFocus}`}>
         <option value="" disabled>확인할 예외 상황 선택</option>
         {(Object.keys(exceptionScreens) as ExceptionScreen[]).map((page) => (
           <option key={page} value={page}>{page} · {exceptionScreens[page][0]}</option>
@@ -641,15 +641,15 @@ export function WebPetRegistration({ onSave, onCancel, compact = false, showExam
 
   return (
     <section className={compact ? "p-3" : "p-4 sm:p-7"}>
-      {!compact && <h2 className="text-lg font-bold text-gray-800">반려동물 등록</h2>}
-      <p className="mt-1 text-sm text-gray-600">이름, 반려동물 종류, 품종, 나이는 필수입니다. 등록한 정보와 사진은 이 미리보기에서만 유지됩니다.</p>
-      <form className={`mt-4 grid max-w-2xl gap-3 rounded-xl border border-gray-300 bg-gray-50 ${compact ? "p-3" : "p-4 sm:grid-cols-2"}`} onSubmit={(event) => {
+      {!compact && <h2 className="text-lg font-bold text-neutral-900">반려동물 등록</h2>}
+      <p className="mt-1 text-sm text-neutral-600">이름, 반려동물 종류, 품종, 나이는 필수입니다. 등록한 정보와 사진은 이 미리보기에서만 유지됩니다.</p>
+      <form className={`mt-4 grid max-w-2xl gap-3 rounded-xl border border-neutral-300 bg-neutral-50 ${compact ? "p-3" : "p-4 sm:grid-cols-2"}`} onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         const text = (key: string) => String(data.get(key) ?? "").trim();
         onSave?.({ id: `pet-${crypto.randomUUID()}`, name: text("name"), kind: text("kind"), breed: text("breed"), age: text("age"), notes: text("notes"), photo });
       }}>
-        <div className={`grid gap-2 text-sm text-gray-700 ${fullRow}`}>
+        <div className={`grid gap-2 text-sm text-neutral-700 ${fullRow}`}>
           <p className="font-semibold">반려동물 사진 (선택)</p>
           <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" hidden disabled={!onSave} onChange={(event) => {
             const file = event.currentTarget.files?.[0];
@@ -667,16 +667,16 @@ export function WebPetRegistration({ onSave, onCancel, compact = false, showExam
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 py-1">
               <div className="relative mr-5">
                 <PetAvatar photo={photo} large showExample={showExamplePhoto} />
-                <button ref={photoAction} type="button" disabled={!onSave} onClick={() => photoInput.current?.click()} aria-label="사진 바꾸기" title="사진 바꾸기" aria-describedby={photoHelpId} className={`absolute -right-5 -bottom-1 grid size-11 place-items-center rounded-full border border-gray-400 bg-white text-gray-700 shadow-sm ${previewFocus}`}>
+                <button ref={photoAction} type="button" disabled={!onSave} onClick={() => photoInput.current?.click()} aria-label="사진 바꾸기" title="사진 바꾸기" aria-describedby={photoHelpId} className={`absolute -right-5 -bottom-1 grid size-11 place-items-center rounded-full border border-neutral-400 bg-white text-neutral-700 shadow-sm ${previewFocus}`}>
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-5">
                     <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" />
                   </svg>
                 </button>
               </div>
-              <button type="button" disabled={!onSave} onClick={() => { restorePhotoFocus.current = true; setPhoto(undefined); setPhotoError(""); }} className={`min-h-11 rounded-lg px-2 text-sm text-gray-700 ${previewFocus}`}>사진 제거</button>
+              <button type="button" disabled={!onSave} onClick={() => { restorePhotoFocus.current = true; setPhoto(undefined); setPhotoError(""); }} className={`min-h-11 rounded-lg px-2 text-sm text-neutral-700 ${previewFocus}`}>사진 제거</button>
             </div>
           ) : (
-            <button ref={photoAction} type="button" disabled={!onSave} onClick={() => photoInput.current?.click()} aria-describedby={photoHelpId} className={`inline-flex min-h-11 w-fit items-center justify-center gap-1 rounded-lg border border-gray-400 bg-white px-3 py-2 text-sm font-semibold ${previewFocus}`}>
+            <button ref={photoAction} type="button" disabled={!onSave} onClick={() => photoInput.current?.click()} aria-describedby={photoHelpId} className={`inline-flex min-h-11 w-fit items-center justify-center gap-1 rounded-lg border border-neutral-400 bg-white px-3 py-2 text-sm font-semibold ${previewFocus}`}>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0">
                 <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
               </svg>
@@ -687,26 +687,26 @@ export function WebPetRegistration({ onSave, onCancel, compact = false, showExam
           <p role="status" className="sr-only">{photo ? `선택한 사진: ${photo.name}` : ""}</p>
           {photoError && <p role="alert" className="text-red-800">{photoError}</p>}
         </div>
-        <label className="grid gap-1 text-sm font-semibold text-gray-700">
+        <label className="grid gap-1 text-sm font-semibold text-neutral-700">
           이름 <input disabled={!onSave} name="name" required pattern={".*\\S.*"} maxLength={30} placeholder="반려동물 이름" className={previewInput} />
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-gray-700">
+        <label className="grid gap-1 text-sm font-semibold text-neutral-700">
           반려동물 종류 <select disabled={!onSave} name="kind" required defaultValue="" className={previewInput}>
             <option value="" disabled>종류 선택</option>
             {["강아지", "고양이", "물고기", "기타"].map((kind) => <option key={kind}>{kind}</option>)}
           </select>
         </label>
         {[["breed", "품종", "예: 말티즈, 믹스, 모름"], ["age", "나이", "예: 8개월, 5살, 추정 5살"]].map(([name, label, placeholder]) => (
-          <label key={name} className="grid gap-1 text-sm font-semibold text-gray-700">
+          <label key={name} className="grid gap-1 text-sm font-semibold text-neutral-700">
             {label} <input disabled={!onSave} name={name} required pattern={".*\\S.*"} maxLength={30} placeholder={placeholder} className={previewInput} />
           </label>
         ))}
-        <label className={`grid gap-1 text-sm font-semibold text-gray-700 ${fullRow}`}>
+        <label className={`grid gap-1 text-sm font-semibold text-neutral-700 ${fullRow}`}>
           돌봄 특이사항 (선택) <textarea disabled={!onSave} name="notes" rows={2} maxLength={300} className={previewInput} placeholder="급여 방법이나 주의사항" />
         </label>
         <div className={`flex flex-wrap justify-center gap-2 ${fullRow}`}>
-          <button type="button" disabled={!onCancel} onClick={onCancel} className={`min-h-11 rounded-lg border border-gray-400 bg-white px-4 text-sm font-semibold text-gray-700 ${previewFocus}`}>취소</button>
-          <button type="submit" disabled={!onSave} className={`min-h-11 rounded-lg bg-gray-700 px-4 text-sm font-semibold text-white ${previewFocus}`}>등록하기</button>
+          <button type="button" disabled={!onCancel} onClick={onCancel} className={`min-h-11 rounded-lg border border-neutral-400 bg-white px-4 text-sm font-semibold text-neutral-700 ${previewFocus}`}>취소</button>
+          <button type="submit" disabled={!onSave} className={`min-h-11 rounded-lg bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 text-sm font-semibold text-on-primary ${previewFocus}`}>등록하기</button>
         </div>
       </form>
     </section>
@@ -716,14 +716,14 @@ export function WebPetRegistration({ onSave, onCancel, compact = false, showExam
 export function WebPageHeader({ title, description, action, onAction }: { title: string; description: string; action: string; onAction?: () => void }) {
   const mobileScreen = useContext(MobileFrameScreen);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-4 py-5 sm:px-7">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-4 py-5 sm:px-7">
       <div>
-        {!mobileScreen && <div className="text-lg font-bold text-gray-700">{title}</div>}
-        <div className="mt-1 text-sm text-gray-600">{description}</div>
+        {!mobileScreen && <div className="text-lg font-bold text-neutral-700">{title}</div>}
+        <div className="mt-1 text-sm text-neutral-600">{description}</div>
       </div>
       {onAction
-        ? <button type="button" onClick={onAction} className={`min-h-11 rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white ${previewFocus}`}>{action}</button>
-        : <div className="rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white">{action}</div>}
+        ? <button type="button" onClick={onAction} className={`min-h-11 rounded-lg bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-on-primary ${previewFocus}`}>{action}</button>
+        : <div className="rounded-lg bg-primary-6 px-4 py-2 text-sm font-semibold text-on-primary">{action}</div>}
     </div>
   );
 }
@@ -740,7 +740,7 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
         <WebPageHeader title="돌봄 일정" description="등록한 돌봄 일정을 확인해요." action="+ 새 돌봄 일정" onAction={onOpenSchedule} />
         <div className="grid gap-3 p-4 sm:p-7">
           <PetScheduleFilter pets={pets} selected={selectedPet} onChange={setSelectedPet} />
-          <p role="status" className="text-sm text-gray-700">{saved.length ? `돌봄 일정 ${saved.length}건` : "등록된 돌봄 일정이 없어요."}</p>
+          <p role="status" className="text-sm text-neutral-700">{saved.length ? `돌봄 일정 ${saved.length}건` : "등록된 돌봄 일정이 없어요."}</p>
           <SavedCareSchedules schedules={saved} />
         </div>
       </>
@@ -751,7 +751,7 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
     return (
       <>
         <WebPageHeader title="공유 링크" description="등록한 돌봄 일정의 링크를 확인해요." action="공유할 일정 선택" onAction={onOpenSchedule} />
-        <div className="grid gap-3 p-4 text-sm text-gray-700 sm:p-7">
+        <div className="grid gap-3 p-4 text-sm text-neutral-700 sm:p-7">
           {session.schedules.length ? <SavedCareSchedules schedules={session.schedules} /> : <p>아직 생성된 공유 링크가 없어요.</p>}
         </div>
       </>
@@ -762,9 +762,9 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
     return (
       <>
         <WebPageHeader title="돌봄 일지" description="반려동물의 돌봄 기록을 확인해요." action="일지 내려받기" />
-        <div className="grid gap-3 p-4 text-sm text-gray-700 sm:p-7">
+        <div className="grid gap-3 p-4 text-sm text-neutral-700 sm:p-7">
           {session.reports.length ? session.reports.map((entry) => (
-            <article key={`${entry.scheduleId}-${entry.date}`} className="grid gap-1 rounded-xl border border-gray-200 p-3">
+            <article key={`${entry.scheduleId}-${entry.date}`} className="grid gap-1 rounded-xl border border-neutral-200 p-3">
               <h3 className="font-bold">{entry.pet} · {entry.date}</h3>
               <p>오늘의 돌봄을 완료했어요.</p>
               {entry.memo && <p className="break-words">{entry.memo}</p>}
@@ -783,16 +783,16 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
         <div className="flex flex-col gap-5 p-4 sm:p-7">
           <div className="flex flex-wrap items-end gap-3">
             <PetScheduleFilter pets={pets} selected={selectedPet} onChange={setSelectedPet} />
-            <p role="status" className="py-2 text-sm text-gray-700">돌봄 일정 {schedules.length}건</p>
+            <p role="status" className="py-2 text-sm text-neutral-700">돌봄 일정 {schedules.length}건</p>
           </div>
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_280px]">
-            <div className="overflow-hidden rounded-xl border border-gray-200">
-              <div className="hidden grid-cols-4 gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3 text-sm font-bold text-gray-700 sm:grid">
+            <div className="overflow-hidden rounded-xl border border-neutral-200">
+              <div className="hidden grid-cols-4 gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-bold text-neutral-700 sm:grid">
                 <div>돌봄 기간</div><div>돌봄자</div><div>반려동물</div><div>상태</div>
               </div>
-              {!schedules.length && <p className="p-4 text-sm text-gray-700">아직 등록된 돌봄 일정이 없어요.</p>}
+              {!schedules.length && <p className="p-4 text-sm text-neutral-700">아직 등록된 돌봄 일정이 없어요.</p>}
               {schedules.map((item) => (
-                <div key={item.period} className="grid items-start gap-2 border-b border-gray-100 px-4 py-4 text-sm text-gray-700 last:border-0 sm:grid-cols-4">
+                <div key={item.period} className="grid items-start gap-2 border-b border-neutral-100 px-4 py-4 text-sm text-neutral-700 last:border-0 sm:grid-cols-4">
                   <strong>{item.period}</strong>
                   <div>{item.carer}</div>
                   <div>{item.pets.join(" · ")}</div>
@@ -801,13 +801,13 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
                 </div>
               ))}
             </div>
-            <div className="rounded-xl border border-gray-200 p-4">
-              <div className="flex items-center justify-between"><div className="text-sm font-bold text-gray-700">2025년 9월</div><div className="text-sm text-gray-600">‹　›</div></div>
+            <div className="rounded-xl border border-neutral-200 p-4">
+              <div className="flex items-center justify-between"><div className="text-sm font-bold text-neutral-700">2025년 9월</div><div className="text-sm text-neutral-600">‹　›</div></div>
               <div className="mt-4 grid grid-cols-7 gap-1">
-                {["일","월","화","수","목","금","토"].map((day) => <div key={day} className="py-1 text-center text-xs text-gray-600">{day}</div>)}
-                {[...Array(30)].map((_, index) => <div key={index} className={`rounded py-1.5 text-center text-xs ${index >= 23 && index <= 25 ? "bg-gray-700 text-white" : "text-gray-500"}`}>{index + 1}</div>)}
+                {["일","월","화","수","목","금","토"].map((day) => <div key={day} className="py-1 text-center text-xs text-neutral-600">{day}</div>)}
+                {[...Array(30)].map((_, index) => <div key={index} className={`rounded py-1.5 text-center text-xs ${index >= 23 && index <= 25 ? "bg-primary-6 text-on-primary" : "text-neutral-500"}`}>{index + 1}</div>)}
               </div>
-              <div className="mt-4 rounded-lg bg-gray-50 p-3 text-sm text-gray-500">9/24–9/26 · 코코와 구피 맡김</div>
+              <div className="mt-4 rounded-lg bg-neutral-50 p-3 text-sm text-neutral-500">9/24–9/26 · 코코와 구피 맡김</div>
             </div>
           </div>
         </div>
@@ -820,26 +820,26 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
       <>
         <WebPageHeader title="돌봄 일지" description="동물별로 식사, 산책, 환경 관리 기록을 확인할 수 있어요." action="일지 내려받기" />
         <div className={`grid gap-5 p-4 ${compact ? "" : "sm:p-7 xl:grid-cols-[220px_minmax(0,1fr)]"}`}>
-          <div className="rounded-xl border border-gray-200 p-4">
-            <div className="text-sm font-bold text-gray-600">반려동물 선택</div>
+          <div className="rounded-xl border border-neutral-200 p-4">
+            <div className="text-sm font-bold text-neutral-600">반려동물 선택</div>
             <div className="mt-3 flex flex-col gap-2">
-              <div className="rounded-xl bg-gray-700 p-3 text-white">
-                <div className="text-sm font-bold">전체 반려동물</div><div className="mt-1 text-sm text-gray-300">코코 · 구피</div>
+              <div className="rounded-xl bg-neutral-700 p-3 text-white">
+                <div className="text-sm font-bold">전체 반려동물</div><div className="mt-1 text-sm text-neutral-300">코코 · 구피</div>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-gray-200 p-3"><div className="h-8 w-8 rounded-full bg-gray-200" /><div><div className="text-sm font-bold text-gray-600">코코</div><div className="text-sm text-gray-600">강아지 · 일지 7개</div></div></div>
-              <div className="flex items-center gap-3 rounded-xl border border-gray-200 p-3"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 text-xs text-gray-500">FISH</div><div><div className="text-sm font-bold text-gray-600">구피</div><div className="text-sm text-gray-600">물고기 · 일지 5개</div></div></div>
+              <div className="flex items-center gap-3 rounded-xl border border-neutral-200 p-3"><div className="h-8 w-8 rounded-full bg-neutral-200" /><div><div className="text-sm font-bold text-neutral-600">코코</div><div className="text-sm text-neutral-600">강아지 · 일지 7개</div></div></div>
+              <div className="flex items-center gap-3 rounded-xl border border-neutral-200 p-3"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 text-xs text-neutral-500">FISH</div><div><div className="text-sm font-bold text-neutral-600">구피</div><div className="text-sm text-neutral-600">물고기 · 일지 5개</div></div></div>
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-gray-700">9월 25일 일지</div><div className="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600">날짜 선택: 9/25</div></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-neutral-700">9월 25일 일지</div><div className="rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-600">날짜 선택: 9/25</div></div>
             {[
               ["코코", "강아지", ["08:30 아침 사료 200g", "11:20 산책 30분", "18:10 저녁 사료"], "오늘 산책할 때 기분이 좋아 보였어요."],
               ["구피", "물고기", ["09:00 오전 먹이", "14:00 수온 25°C 확인"], "수온과 수질 모두 안정적이에요."],
             ].map(([name, kind, records, memo]) => (
-              <div key={name as string} className="rounded-xl border border-gray-200 p-5">
-                <div className="flex items-center justify-between"><div><div className="text-sm font-bold text-gray-700">{name} · {kind}</div><div className="mt-1 text-sm text-gray-600">돌봄자 김민지 작성</div></div><Tag label={`${(records as string[]).length}개 기록`} /></div>
-                <div className={`mt-4 grid gap-2 ${compact ? "" : "lg:grid-cols-3"}`}>{(records as string[]).map((record) => <div key={record} className="rounded-lg bg-gray-50 p-3 text-sm text-gray-700">{record}</div>)}</div>
-                <div className="mt-3 rounded-lg border border-gray-100 px-3 py-2 text-sm text-gray-500">돌봄자 메모 · “{memo}”</div>
+              <div key={name as string} className="rounded-xl border border-neutral-200 p-5">
+                <div className="flex items-center justify-between"><div><div className="text-sm font-bold text-neutral-700">{name} · {kind}</div><div className="mt-1 text-sm text-neutral-600">돌봄자 김민지 작성</div></div><Tag label={`${(records as string[]).length}개 기록`} /></div>
+                <div className={`mt-4 grid gap-2 ${compact ? "" : "lg:grid-cols-3"}`}>{(records as string[]).map((record) => <div key={record} className="rounded-lg bg-neutral-50 p-3 text-sm text-neutral-700">{record}</div>)}</div>
+                <div className="mt-3 rounded-lg border border-neutral-100 px-3 py-2 text-sm text-neutral-500">돌봄자 메모 · “{memo}”</div>
               </div>
             ))}
           </div>
@@ -852,36 +852,36 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
     return (
       <div className={`relative ${compact ? "" : "min-h-[650px]"}`}>
         <WebPageHeader title="반려동물 정보" description="돌봄 일정에 사용할 반려동물 기본 정보와 주의사항을 관리해요." action="+ 반려동물 등록" onAction={onOpenRegistration} />
-        {registeredName && <p role="status" className="mx-4 mt-4 break-words rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm font-semibold text-gray-800 sm:mx-7">{registeredName} 등록을 완료했어요.</p>}
+        {registeredName && <p role="status" className="mx-4 mt-4 break-words rounded-lg border border-neutral-300 bg-neutral-50 p-3 text-sm font-semibold text-neutral-900 sm:mx-7">{registeredName} 등록을 완료했어요.</p>}
         <div className={`grid gap-5 p-4 ${compact ? "" : "sm:p-7 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]"}`}>
           <div className="flex flex-col gap-3">
             {pets.map((pet) => (
-              <div key={pet.id} className="min-w-0 break-words rounded-xl border border-gray-300 p-4 text-sm text-gray-700">
+              <div key={pet.id} className="min-w-0 break-words rounded-xl border border-neutral-300 p-4 text-sm text-neutral-700">
                 <PetProfileLine pet={pet} />
                 {pet.notes && <div className="mt-2 whitespace-pre-wrap">특이사항: {pet.notes}</div>}
               </div>
             ))}
-            <div className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700"><strong>나비</strong><div>코리안숏헤어 · 3살 · 고양이</div></div>
-            <div className="rounded-xl border-2 border-gray-600 p-4"><div className="flex items-center gap-3"><div className="h-12 w-12 rounded-full bg-gray-200" /><div><div className="text-sm font-bold text-gray-700">코코</div><div className="text-sm text-gray-600">말티즈 · 5살 · 강아지</div></div></div><div className="mt-3 flex items-center justify-between"><div className="text-sm text-gray-500">돌봄 2회 · 최근 9/24</div><button type="button" onClick={() => setPetToDelete("코코")} className="text-sm font-semibold text-gray-600">삭제</button></div></div>
-            <div className="rounded-xl border border-gray-200 p-4"><div className="flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-xs text-gray-500">FISH</div><div><div className="text-sm font-bold text-gray-700">구피</div><div className="text-sm text-gray-600">구피 · 1살 · 물고기</div></div></div><div className="mt-3 flex items-center justify-between"><div className="text-sm text-gray-500">돌봄 1회 · 최근 9/24</div><button type="button" onClick={() => setPetToDelete("구피")} className="text-sm font-semibold text-gray-600">삭제</button></div></div>
+            <div className="rounded-xl border border-neutral-200 p-4 text-sm text-neutral-700"><strong>나비</strong><div>코리안숏헤어 · 3살 · 고양이</div></div>
+            <div className="rounded-xl border-2 border-neutral-600 p-4"><div className="flex items-center gap-3"><div className="h-12 w-12 rounded-full bg-neutral-200" /><div><div className="text-sm font-bold text-neutral-700">코코</div><div className="text-sm text-neutral-600">말티즈 · 5살 · 강아지</div></div></div><div className="mt-3 flex items-center justify-between"><div className="text-sm text-neutral-500">돌봄 2회 · 최근 9/24</div><button type="button" onClick={() => setPetToDelete("코코")} className="text-sm font-semibold text-neutral-600">삭제</button></div></div>
+            <div className="rounded-xl border border-neutral-200 p-4"><div className="flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-xs text-neutral-500">FISH</div><div><div className="text-sm font-bold text-neutral-700">구피</div><div className="text-sm text-neutral-600">구피 · 1살 · 물고기</div></div></div><div className="mt-3 flex items-center justify-between"><div className="text-sm text-neutral-500">돌봄 1회 · 최근 9/24</div><button type="button" onClick={() => setPetToDelete("구피")} className="text-sm font-semibold text-neutral-600">삭제</button></div></div>
           </div>
-          <div className="rounded-xl border border-gray-200 p-5">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4"><div><div className="text-sm font-bold text-gray-700">코코 기본 정보</div><div className="mt-1 text-sm text-gray-600">돌봄자에게 공유되는 정보예요.</div></div><div className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-500">정보 수정</div></div>
+          <div className="rounded-xl border border-neutral-200 p-5">
+            <div className="flex items-center justify-between border-b border-neutral-100 pb-4"><div><div className="text-sm font-bold text-neutral-700">코코 기본 정보</div><div className="mt-1 text-sm text-neutral-600">돌봄자에게 공유되는 정보예요.</div></div><div className="rounded-lg border border-neutral-300 px-3 py-2 text-sm font-semibold text-neutral-500">정보 수정</div></div>
             <div className="mt-5 grid grid-cols-2 gap-4">
-              {[["이름","코코"],["종류 / 품종","강아지 / 말티즈"],["나이","5살"],["성별","수컷"],["급여량","1회 200g"],["산책","하루 2회 · 30분"]].map(([label,value]) => <div key={label} className="rounded-lg bg-gray-50 p-3"><div className="text-sm text-gray-600">{label}</div><div className="mt-1 text-sm font-semibold text-gray-600">{value}</div></div>)}
+              {[["이름","코코"],["종류 / 품종","강아지 / 말티즈"],["나이","5살"],["성별","수컷"],["급여량","1회 200g"],["산책","하루 2회 · 30분"]].map(([label,value]) => <div key={label} className="rounded-lg bg-neutral-50 p-3"><div className="text-sm text-neutral-600">{label}</div><div className="mt-1 text-sm font-semibold text-neutral-600">{value}</div></div>)}
             </div>
-            <div className="mt-5"><div className="text-sm font-bold text-gray-500">주의사항</div><div className="mt-2 rounded-lg border border-gray-200 p-3 text-sm text-gray-500">산책 시 목줄 필수 · 낯선 사람을 경계해요 · 심장사상충약 투약 필요</div></div>
-            <div className="mt-4"><div className="text-sm font-bold text-gray-500">알레르기 / 금지 음식</div><div className="mt-2 flex flex-wrap gap-2"><Tag label="초콜릿 금지" /><Tag label="포도 금지" /><Tag label="양파 금지" /></div></div>
+            <div className="mt-5"><div className="text-sm font-bold text-neutral-500">주의사항</div><div className="mt-2 rounded-lg border border-neutral-200 p-3 text-sm text-neutral-500">산책 시 목줄 필수 · 낯선 사람을 경계해요 · 심장사상충약 투약 필요</div></div>
+            <div className="mt-4"><div className="text-sm font-bold text-neutral-500">알레르기 / 금지 음식</div><div className="mt-2 flex flex-wrap gap-2"><Tag label="초콜릿 금지" /><Tag label="포도 금지" /><Tag label="양파 금지" /></div></div>
           </div>
         </div>
         {petToDelete && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30 p-6">
             <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-              <div className="text-sm font-bold text-gray-700">{petToDelete}의 정보를 삭제할까요?</div>
-              <div className="mt-2 text-sm leading-relaxed text-gray-600">반려동물 기본 정보가 삭제되며, 기존 돌봄 일정과 일지는 기록으로 유지됩니다.</div>
+              <div className="text-sm font-bold text-neutral-700">{petToDelete}의 정보를 삭제할까요?</div>
+              <div className="mt-2 text-sm leading-relaxed text-neutral-600">반려동물 기본 정보가 삭제되며, 기존 돌봄 일정과 일지는 기록으로 유지됩니다.</div>
               <div className="mt-6 flex flex-wrap justify-end gap-2">
-                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 ${previewFocus}`}>취소</button>
-                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white ${previewFocus}`}>정보 삭제</button>
+                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-lg border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-700 ${previewFocus}`}>취소</button>
+                <button type="button" onClick={() => setPetToDelete(null)} className={`min-h-11 rounded-lg bg-primary-6 hover:bg-primary-8 hover:text-white active:bg-primary-9 active:text-white px-4 py-2 text-sm font-semibold text-on-primary ${previewFocus}`}>정보 삭제</button>
               </div>
             </div>
           </div>
@@ -893,9 +893,9 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
   if (compact) return (
     <>
       <WebPageHeader title="공유 링크" description="돌봄자에게 전달한 링크의 사용 상태와 만료 여부를 확인해요." action="+ 새 공유 링크" onAction={onOpenSchedule} />
-      <div className="grid gap-3 p-4 text-sm text-gray-700">
+      <div className="grid gap-3 p-4 text-sm text-neutral-700">
         {[["코코 · 구피 돌봄", "9/24–9/26", "김민지", "사용 중"], ["코코 돌봄", "8/10–8/12", "이도현", "만료"]].map(([name, period, carer, status]) => (
-          <div key={period} className="grid gap-1 rounded-lg border border-gray-300 p-3">
+          <div key={period} className="grid gap-1 rounded-lg border border-neutral-300 p-3">
             <strong>{name}</strong><span>{period} · {carer}</span><Tag label={status} />
           </div>
         ))}
@@ -909,23 +909,23 @@ export function WebSecondaryPage({ page, pets, registeredName, onOpenRegistratio
       <WebPageHeader title="공유 링크" description="돌봄자에게 전달한 링크의 사용 상태와 만료 여부를 확인해요." action="+ 새 공유 링크" onAction={onOpenSchedule} />
       <div className="flex flex-col gap-5 p-4 sm:p-7">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
-          {[["활성 링크","1개"],["만료된 링크","1개"],["링크 열람","6회"]].map(([label,value]) => <div key={label} className="rounded-xl border border-gray-200 p-4"><div className="text-sm text-gray-600">{label}</div><div className="mt-2 text-xl font-bold text-gray-700">{value}</div></div>)}
+          {[["활성 링크","1개"],["만료된 링크","1개"],["링크 열람","6회"]].map(([label,value]) => <div key={label} className="rounded-xl border border-neutral-200 p-4"><div className="text-sm text-neutral-600">{label}</div><div className="mt-2 text-xl font-bold text-neutral-700">{value}</div></div>)}
         </div>
-        <div className="overflow-hidden rounded-xl border border-gray-200">
-          <div className="hidden grid-cols-[1.2fr_1fr_0.8fr_0.8fr] gap-3 bg-gray-50 px-4 py-3 text-sm font-bold text-gray-600 lg:grid"><div>공유 일정</div><div>받는 사람</div><div>링크 상태</div><div>관리</div></div>
+        <div className="overflow-hidden rounded-xl border border-neutral-200">
+          <div className="hidden grid-cols-[1.2fr_1fr_0.8fr_0.8fr] gap-3 bg-neutral-50 px-4 py-3 text-sm font-bold text-neutral-600 lg:grid"><div>공유 일정</div><div>받는 사람</div><div>링크 상태</div><div>관리</div></div>
           {[
             ["코코 · 구피 돌봄", "9/24–9/26", "bompet.app/care/a12...", "김민지", "친구 · 4회 열람", "사용 중", "복사 · 종료"],
             ["코코 돌봄", "8/10–8/12", "bompet.app/care/b34...", "이도현", "모르는 사람 · 2회 열람", "만료", "기록 보기"],
           ].map(([name, dates, url, recipient, views, status, actions]) => (
-            <div key={url} className="grid items-start gap-3 border-b border-gray-100 p-4 text-sm text-gray-600 last:border-0 lg:grid-cols-[1.2fr_1fr_0.8fr_0.8fr]">
-              <div className="min-w-0"><strong className="text-gray-700">{name}</strong><div>{dates}</div><div className="break-all text-xs">{url}</div></div>
+            <div key={url} className="grid items-start gap-3 border-b border-neutral-100 p-4 text-sm text-neutral-600 last:border-0 lg:grid-cols-[1.2fr_1fr_0.8fr_0.8fr]">
+              <div className="min-w-0"><strong className="text-neutral-700">{name}</strong><div>{dates}</div><div className="break-all text-xs">{url}</div></div>
               <div>{recipient}<div>{views}</div></div>
               <Tag label={status} />
               <div className="font-semibold">{actions}</div>
             </div>
           ))}
         </div>
-        <div className="rounded-xl bg-gray-50 p-4"><div className="text-sm font-bold text-gray-600">링크 보안 안내</div><div className="mt-1 text-sm text-gray-600">공유 링크는 맡김 기간이 끝나면 자동으로 만료되며, 보호자가 언제든 접근을 종료할 수 있어요.</div></div>
+        <div className="rounded-xl bg-neutral-50 p-4"><div className="text-sm font-bold text-neutral-600">링크 보안 안내</div><div className="mt-1 text-sm text-neutral-600">공유 링크는 맡김 기간이 끝나면 자동으로 만료되며, 보호자가 언제든 접근을 종료할 수 있어요.</div></div>
       </div>
     </>
   );

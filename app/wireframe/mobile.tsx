@@ -61,9 +61,9 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="스플래시" number="A-01">
           <PhoneBar />
           <div className="flex flex-col items-center justify-center flex-1 gap-4 px-6">
-            <div className="w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"><div className="text-2xl font-black text-gray-400">B</div></div>
-            <div className="text-sm font-bold text-gray-700">봄펫</div>
-            <div className="text-center text-sm text-gray-600">돌봄 정보는 링크 하나로,<br />내 반려동물을 안심하고 맡기세요</div>
+            <div className="w-16 h-16 bg-neutral-200 rounded-2xl flex items-center justify-center"><div className="text-2xl font-black text-neutral-400">B</div></div>
+            <div className="text-sm font-bold text-neutral-700">봄펫</div>
+            <div className="text-center text-sm text-neutral-600">돌봄 정보는 링크 하나로,<br />내 반려동물을 안심하고 맡기세요</div>
           </div>
         </Screen>
         <Screen label={commonScreens["A-02"]} number="A-02">
@@ -89,7 +89,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
                 ["전화번호", "이미 가입된 전화번호입니다."],
               ].map(([label, message]) => (
                 <div key={label}>
-                  <div className="mb-1 text-sm font-semibold text-gray-500">{label}</div>
+                  <div className="mb-1 text-sm font-semibold text-neutral-500">{label}</div>
                   <Placeholder h="h-8" className="border border-red-300 bg-red-50" />
                   <div className="mt-0.5 text-sm text-red-500">{message}</div>
                 </div>
@@ -106,11 +106,11 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           </div>
           <div className="absolute inset-0 flex items-center justify-center bg-black/30 px-5">
             <div className="w-full rounded-2xl bg-white p-5 text-center shadow-lg">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-gray-100 text-gray-700">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 text-neutral-700">
                 <svg width="18" height="14" viewBox="0 0 20 16" fill="none" aria-hidden="true"><path d="M2 8L7.2 13.2L18 2" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </div>
-              <div className="mt-3 text-sm font-bold text-gray-700">회원가입이 완료됐어요</div>
-              <div className="mt-1.5 text-sm leading-relaxed text-gray-600">로그인하고 봄펫의 돌봄 기능을<br />시작해 보세요.</div>
+              <div className="mt-3 text-sm font-bold text-neutral-700">회원가입이 완료됐어요</div>
+              <div className="mt-1.5 text-sm leading-relaxed text-neutral-600">로그인하고 봄펫의 돌봄 기능을<br />시작해 보세요.</div>
               <div className="mt-4"><Btn label="로그인 화면으로" filled onClick={go("A-02")} /></div>
             </div>
           </div>
@@ -132,27 +132,27 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
             </div>
             <div className="flex items-center justify-between">
               <SectionLabel label="돌봄 일정" />
-              {onNavigate ? <div><Btn label="전체 보기" onClick={go("B-12")} /></div> : <div className="mt-2 text-sm font-semibold text-gray-500">전체 보기 →</div>}
+              {onNavigate ? <div><Btn label="전체 보기" onClick={go("B-12")} /></div> : <div className="mt-2 text-sm font-semibold text-neutral-500">전체 보기 →</div>}
             </div>
             {session ? <SavedCareSchedules schedules={session.schedules} /> : <>
-            <div className="rounded-xl border-2 border-gray-500 p-2.5">
+            <div className="rounded-xl border-2 border-neutral-500 p-2.5">
               <div className="flex items-start justify-between">
-                <div><div className="text-sm font-bold text-gray-700">코코 · 구피</div><div className="mt-0.5 text-sm text-gray-600">9/24–9/26 · 돌봄자 김민지</div></div>
+                <div><div className="text-sm font-bold text-neutral-700">코코 · 구피</div><div className="mt-0.5 text-sm text-neutral-600">9/24–9/26 · 돌봄자 김민지</div></div>
                 <Tag label="진행 중" />
               </div>
-              <div className="mt-2 h-1.5 rounded-full bg-gray-100"><div className="h-1.5 w-1/3 rounded-full bg-gray-500" /></div>
-              <div className="mt-1 text-sm text-gray-600">오늘 4개 중 1개 완료</div>
-              {onNavigate ? <div className="mt-2"><Btn label="진행 현황 보기" onClick={go("B-09")} /></div> : <div className="text-right text-sm text-gray-600">상세 보기</div>}
+              <div className="mt-2 h-1.5 rounded-full bg-neutral-100"><div className="h-1.5 w-1/3 rounded-full bg-neutral-500" /></div>
+              <div className="mt-1 text-sm text-neutral-600">오늘 4개 중 1개 완료</div>
+              {onNavigate ? <div className="mt-2"><Btn label="진행 현황 보기" onClick={go("B-09")} /></div> : <div className="text-right text-sm text-neutral-600">상세 보기</div>}
             </div>
-            <div className="rounded-xl border border-gray-200 p-2.5">
+            <div className="rounded-xl border border-neutral-200 p-2.5">
               <div className="flex items-start justify-between">
-                <div><div className="text-sm font-bold text-gray-700">나비</div><div className="mt-0.5 text-sm text-gray-600">10/02–10/04 · 돌봄자 미정</div></div>
+                <div><div className="text-sm font-bold text-neutral-700">나비</div><div className="mt-0.5 text-sm text-neutral-600">10/02–10/04 · 돌봄자 미정</div></div>
                 <Tag label="예정" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg bg-gray-50 p-2"><div className="text-sm text-gray-600">오늘의 일지</div><div className="mt-0.5 text-sm font-bold text-gray-600">5개 기록</div></div>
-              <div className="rounded-lg bg-gray-50 p-2"><div className="text-sm text-gray-600">활성 공유 링크</div><div className="mt-0.5 text-sm font-bold text-gray-600">1개</div></div>
+              <div className="rounded-lg bg-neutral-50 p-2"><div className="text-sm text-neutral-600">오늘의 일지</div><div className="mt-0.5 text-sm font-bold text-neutral-600">5개 기록</div></div>
+              <div className="rounded-lg bg-neutral-50 p-2"><div className="text-sm text-neutral-600">활성 공유 링크</div><div className="mt-0.5 text-sm font-bold text-neutral-600">1개</div></div>
             </div>
             </>}
           </div>
@@ -162,10 +162,10 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <PhoneBar /><Bar title="반려동물 선택" />
           <div className="flex flex-col gap-3 px-4 py-3 flex-1">
             <SectionLabel label="등록된 동물 선택" />
-            {!selectablePets.length && <p className="text-sm text-gray-600">아직 등록한 반려동물이 없어요. 먼저 반려동물을 추가해 주세요.</p>}
+            {!selectablePets.length && <p className="text-sm text-neutral-600">아직 등록한 반려동물이 없어요. 먼저 반려동물을 추가해 주세요.</p>}
             <div className="grid gap-2">
               {selectablePets.map((pet) => (
-                <label key={pet.id} className="flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800">
+                <label key={pet.id} className="flex min-h-11 items-center gap-2 rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900">
                   <input type="radio" name={petChoiceGroup} checked={selectedProfile.id === pet.id} disabled={!onNavigate} onChange={() => setSelectedPetId(pet.id)} className={`shrink-0 ${previewFocus}`} />
                   <PetProfileLine pet={pet} />
                 </label>
@@ -193,20 +193,20 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
             <ScheduleSteps current={0} />
             <SectionLabel label="돌봄 기간" />
-            {!onNavigate && <><div className="bg-gray-100 rounded-lg p-2">
+            {!onNavigate && <><div className="bg-neutral-100 rounded-lg p-2">
               <div className="mb-1 text-center">
-                <span className="text-sm font-semibold text-gray-500">2025년⌄</span>
+                <span className="text-sm font-semibold text-neutral-500">2025년⌄</span>
               </div>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm text-gray-600">‹</span>
-                <span className="text-sm font-bold text-gray-600">9월</span>
-                <span className="text-sm text-gray-600">›</span>
+                <span className="text-sm text-neutral-600">‹</span>
+                <span className="text-sm font-bold text-neutral-600">9월</span>
+                <span className="text-sm text-neutral-600">›</span>
               </div>
-              <div className="grid grid-cols-7 gap-0.5">{["일","월","화","수","목","금","토"].map(d=><div key={d} className="text-xs text-gray-600 text-center">{d}</div>)}{[...Array(30)].map((_,i)=><div key={i} className={`text-xs text-center py-0.5 rounded ${i===23||i===24||i===25?"bg-gray-600 text-white":"text-gray-500"}`}>{i+1}</div>)}</div>
+              <div className="grid grid-cols-7 gap-0.5">{["일","월","화","수","목","금","토"].map(d=><div key={d} className="text-xs text-neutral-600 text-center">{d}</div>)}{[...Array(30)].map((_,i)=><div key={i} className={`text-xs text-center py-0.5 rounded ${i===23||i===24||i===25?"bg-primary-6 text-on-primary":"text-neutral-500"}`}>{i+1}</div>)}</div>
             </div>
-            <div className="flex gap-2"><div className="flex-1 border border-gray-200 rounded-lg px-2 py-1.5 text-sm text-gray-500">시작: 9월 24일</div><div className="flex-1 border border-gray-200 rounded-lg px-2 py-1.5 text-sm text-gray-500">종료: 9월 26일</div></div></>}
+            <div className="flex gap-2"><div className="flex-1 border border-neutral-200 rounded-lg px-2 py-1.5 text-sm text-neutral-500">시작: 9월 24일</div><div className="flex-1 border border-neutral-200 rounded-lg px-2 py-1.5 text-sm text-neutral-500">종료: 9월 26일</div></div></>}
             {onNavigate && <div className="grid max-w-md grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2">
-              {(["start", "end"] as const).map((key) => <label key={key} className="grid gap-1 text-sm font-semibold text-gray-700">{key === "start" ? "시작일" : "종료일"}<input className={previewInput} type="date" value={period[key]} onChange={(event) => setPeriod({ ...period, [key]: event.target.value })} /></label>)}
+              {(["start", "end"] as const).map((key) => <label key={key} className="grid gap-1 text-sm font-semibold text-neutral-700">{key === "start" ? "시작일" : "종료일"}<input className={previewInput} type="date" value={period[key]} onChange={(event) => setPeriod({ ...period, [key]: event.target.value })} /></label>)}
             </div>}
             <div className="flex-1" /><Btn label={editing ? "수정 내용 확인" : "다음 — 할 일 입력"} filled onClick={onNavigate ? () => {
               if (!period.start || !period.end || period.start > period.end) { setInvalidStep("B-04"); onNavigate("D-01"); }
@@ -219,16 +219,16 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
             <ScheduleSteps current={1} />
             <SectionLabel label="날짜별 할 일" />
-            <div className={onNavigate ? "text-sm text-gray-700" : "text-sm font-bold text-gray-600"}>{onNavigate ? "같은 할 일 목록을 일정의 각 날짜에 적용합니다." : "9월 24일 (화)"}</div>
+            <div className={onNavigate ? "text-sm text-neutral-700" : "text-sm font-bold text-neutral-600"}>{onNavigate ? "같은 할 일 목록을 일정의 각 날짜에 적용합니다." : "9월 24일 (화)"}</div>
             {onNavigate ? <div className="grid max-w-md gap-2">
-              {tasks.map((task, index) => <label key={index} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-gray-700">할 일 {index + 1}<input className={previewInput} value={task} onChange={(event) => setTasks((current) => current.map((item, i) => i === index ? event.target.value : item))} /></label>)}
+              {tasks.map((task, index) => <label key={index} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-neutral-700">할 일 {index + 1}<input className={previewInput} value={task} onChange={(event) => setTasks((current) => current.map((item, i) => i === index ? event.target.value : item))} /></label>)}
               <Btn label="+ 할 일 추가" onClick={() => setTasks((current) => [...current, ""])} />
-            </div> : <div className="flex flex-col gap-1 border border-gray-100 rounded-lg px-3 py-2">
+            </div> : <div className="flex flex-col gap-1 border border-neutral-100 rounded-lg px-3 py-2">
               <CareTask label="아침 사료 급여 (200g)" />
               <CareTask label="저녁 사료 급여" />
               <CareTask label="산책 30분" />
               <CareTask label="심장사상충약 투약" />
-              <div className="text-sm text-gray-600 border border-dashed border-gray-200 rounded px-2 py-1 text-center mt-1">+ 할 일 추가</div>
+              <div className="text-sm text-neutral-600 border border-dashed border-neutral-200 rounded px-2 py-1 text-center mt-1">+ 할 일 추가</div>
             </div>}
             <div className="flex-1" /><Btn label={editing ? "수정 내용 확인" : "다음 — 주의사항 입력"} filled onClick={onNavigate ? () => {
               const nextTasks = tasks.map((task) => task.trim()).filter(Boolean);
@@ -243,7 +243,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
             <ScheduleSteps current={2} />
             <SectionLabel label="주의사항" />
-            {onNavigate ? <textarea aria-label="주의사항" className={`${previewInput} max-w-md`} rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} /> : <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 min-h-20 text-sm text-gray-600">{notes}</div>}
+            {onNavigate ? <textarea aria-label="주의사항" className={`${previewInput} max-w-md`} rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} /> : <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2 min-h-20 text-sm text-neutral-600">{notes}</div>}
             <SectionLabel label="비상 연락처" />
             <Row label="보호자 연락처" value="010-1234-5678" /><Row label="동물병원" value="강남 24시 동물병원" />
             <SectionLabel label="알레르기 / 금지 음식" />
@@ -255,11 +255,11 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <PhoneBar /><Bar title="최종 확인" />
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
             <ScheduleSteps current={3} />
-            <div className="border border-gray-200 rounded-xl p-3 flex flex-col gap-1.5">
+            <div className="border border-neutral-200 rounded-xl p-3 flex flex-col gap-1.5">
               <Row label="반려동물" value={selectedPet} /><Row label="기간" value={periodLabel} /><Row label="할 일" value={`하루 ${tasks.length}개 항목`} /><Row label="주의사항" value={notes || "없음"} /><Row label="비상연락처" value="입력 완료" />
             </div>
             {onNavigate && <div className="grid gap-2 sm:grid-cols-3">{([["B-04", "기간 수정"], ["B-05", "할 일 수정"], ["B-06", "주의사항 수정"]] as const).map(([step, label]) => <Btn key={step} label={label} onClick={() => { setEditing(true); onNavigate(step); }} />)}</div>}
-            <div className="text-sm text-gray-600 bg-gray-50 rounded-lg px-3 py-2">저장 후 공유 링크가 생성됩니다.</div>
+            <div className="text-sm text-neutral-600 bg-neutral-50 rounded-lg px-3 py-2">저장 후 공유 링크가 생성됩니다.</div>
             <div className="flex-1" />{!selectablePets.length ? <Btn label="반려동물 추가" filled onClick={openRegistration("B-01")} /> : <Btn label="저장하고 링크 생성" filled onClick={onNavigate ? () => {
               setEditing(false);
               setSharedSchedule(session?.save({ pet: selectedPet, petProfile: selectedProfile, ...period, tasks, notes }) ?? null);
@@ -271,11 +271,11 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <PhoneBar /><Bar title="링크 생성 완료" />
           <div className="flex flex-1 flex-col items-center justify-center px-4 pt-4 pb-10">
             <div className="flex w-full max-w-sm -translate-y-[12px] flex-col items-center gap-3">
-              <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-xl">✓</div>
-              <div className="text-sm font-bold text-gray-700 text-center">돌봄 링크가 생성됐어요!</div>
-              {sharedSchedule && <p className="text-center text-sm text-gray-700">{sharedSchedule.pet} · {schedulePeriod(sharedSchedule)}</p>}
+              <div className="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center text-xl">✓</div>
+              <div className="text-sm font-bold text-neutral-700 text-center">돌봄 링크가 생성됐어요!</div>
+              {sharedSchedule && <p className="text-center text-sm text-neutral-700">{sharedSchedule.pet} · {schedulePeriod(sharedSchedule)}</p>}
               <CareLinkActions link={previewLink} onOpenCare={onNavigate ? () => { setCareDay(0); setCareChecks({ 0: [0] }); setCareMemos({}); setCareSubmitted([]); onNavigate("C-01"); } : undefined} />
-              <div className="text-sm text-gray-600 text-center">회원가입 없이 확인 가능</div>
+              <div className="text-sm text-neutral-600 text-center">회원가입 없이 확인 가능</div>
               {onNavigate && <Btn label="홈으로 돌아가기" onClick={go("B-01")} />}
             </div>
           </div>
@@ -283,13 +283,13 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="진행 현황 확인" number="B-09">
           <PhoneBar /><Bar title="진행 현황" />
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
-            <div className="flex items-center justify-between"><div><div className="text-sm font-bold text-gray-700">코코 돌봄</div><div className="text-sm text-gray-600">9/24 — 9/26 · 진행 중</div></div><Tag label="D-2" /></div>
-            <div className="w-full bg-gray-100 rounded-full h-2"><div className="bg-gray-500 h-2 rounded-full w-1/3" /></div>
-            <div className="text-sm text-gray-600">전체 12개 항목 중 4개 완료</div>
+            <div className="flex items-center justify-between"><div><div className="text-sm font-bold text-neutral-700">코코 돌봄</div><div className="text-sm text-neutral-600">9/24 — 9/26 · 진행 중</div></div><Tag label="D-2" /></div>
+            <div className="w-full bg-neutral-100 rounded-full h-2"><div className="bg-neutral-500 h-2 rounded-full w-1/3" /></div>
+            <div className="text-sm text-neutral-600">전체 12개 항목 중 4개 완료</div>
             <SectionLabel label="날짜별 현황" />
             <div className="flex flex-col gap-1">
-              <div className="border border-gray-200 rounded-lg px-3 py-2"><div className="flex justify-between items-center"><span className="text-sm font-bold text-gray-700">9/24 (화)</span><Tag label="완료 4/4" /></div></div>
-              <div className="border border-gray-200 rounded-lg px-3 py-2"><div className="flex justify-between items-center"><span className="text-sm font-bold text-gray-700">9/25 (수)</span><Tag label="진행 중 0/4" /></div></div>
+              <div className="border border-neutral-200 rounded-lg px-3 py-2"><div className="flex justify-between items-center"><span className="text-sm font-bold text-neutral-700">9/24 (화)</span><Tag label="완료 4/4" /></div></div>
+              <div className="border border-neutral-200 rounded-lg px-3 py-2"><div className="flex justify-between items-center"><span className="text-sm font-bold text-neutral-700">9/25 (수)</span><Tag label="진행 중 0/4" /></div></div>
               <Placeholder h="h-9" />
             </div>
             <div className="flex-1" /><Btn label="돌봄자에게 메시지 보내기" />
@@ -299,7 +299,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="일별 상세 현황" number="B-10">
           <PhoneBar /><Bar title="9월 24일 상세" />
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-neutral-500">
               돌봄자: 김민지 · {careVariant === "checkbox" ? "완료 4/4" : "오늘의 돌봄"}
             </div>
             <SectionLabel label="할 일 목록" />
@@ -309,7 +309,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
               <div className="flex flex-col"><PlainCareItem label="아침 사료 급여" /><PlainCareItem label="저녁 사료 급여" /><PlainCareItem label="산책 30분" /><PlainCareItem label="심장사상충약 투약" /></div>
             )}
             <SectionLabel label="돌봄자 메모" />
-            <div className="bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm text-gray-500">코코가 오늘 밥을 잘 먹었어요!</div>
+            <div className="bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-sm text-neutral-500">코코가 오늘 밥을 잘 먹었어요!</div>
             <div className="flex-1" />
             <div className="flex gap-2">
               <Btn
@@ -323,8 +323,8 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           {openConfirm === "daily-detail" && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30 px-5">
               <div className="w-full rounded-xl bg-white p-4 shadow-lg">
-                <div className="text-sm font-bold text-gray-700">정말 하루 일정을 다 했나요?</div>
-                <div className="mt-1 text-sm leading-relaxed text-gray-500">빠진 일정이 있는지 확인해 주세요.</div>
+                <div className="text-sm font-bold text-neutral-700">정말 하루 일정을 다 했나요?</div>
+                <div className="mt-1 text-sm leading-relaxed text-neutral-500">빠진 일정이 있는지 확인해 주세요.</div>
                 <div className="mt-4 flex gap-2">
                   <div className="flex-1"><Btn label="취소" onClick={() => setOpenConfirm(null)} /></div>
                   <div className="flex-1"><Btn label="돌봄 완료" filled onClick={() => setOpenConfirm(null)} /></div>
@@ -336,10 +336,10 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="모두 완료 — 종료" number="B-11">
           <PhoneBar /><Bar title="돌봄 완료" />
           <div className="flex flex-col items-center justify-center gap-4 flex-1 px-5">
-            <div className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center text-2xl">🐾</div>
-            <div className="text-sm font-bold text-gray-700 text-center">모든 돌봄이 완료됐어요!</div>
-            <div className="text-sm text-gray-600 text-center">코코의 9/24—9/26 돌봄 일정이 모두 확인됐습니다</div>
-            <div className="w-full border border-gray-200 rounded-xl p-3"><Row label="완료 항목" value="12/12" /><Row label="돌봄자" value="김민지" /><Row label="기간" value="3일" /></div>
+            <div className="w-14 h-14 bg-neutral-100 rounded-full flex items-center justify-center text-2xl">🐾</div>
+            <div className="text-sm font-bold text-neutral-700 text-center">모든 돌봄이 완료됐어요!</div>
+            <div className="text-sm text-neutral-600 text-center">코코의 9/24—9/26 돌봄 일정이 모두 확인됐습니다</div>
+            <div className="w-full border border-neutral-200 rounded-xl p-3"><Row label="완료 항목" value="12/12" /><Row label="돌봄자" value="김민지" /><Row label="기간" value="3일" /></div>
           </div>
           <div className="px-5 pb-6"><Btn label="홈으로 돌아가기" filled onClick={go("B-01")} /></div>
         </Screen>
@@ -352,7 +352,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         ))}
         <Screen label={addedScreens["B-16"][0]} number="B-16">
           <PhoneBar /><Bar title="공유할 일정 선택" />
-          <div className="grid gap-3 p-4 text-sm text-gray-700">
+          <div className="grid gap-3 p-4 text-sm text-neutral-700">
             {session?.schedules.length === 0 ? <p>공유할 돌봄 일정이 없어요. 먼저 새 일정을 만들어 주세요.</p> : <>
               <label className="grid gap-1 font-semibold">기존 돌봄 일정<select className={previewInput} disabled={!onNavigate} value={shareChoice} onChange={(event) => setShareChoice(event.target.value)}>
                 {session ? session.schedules.map((item, index) => <option key={item.id} value={index}>{item.pet} / {schedulePeriod(item)}</option>)
@@ -375,19 +375,19 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="링크 접속 — 로딩" number="C-01">
           <PhoneBar />
           <div className="flex flex-col items-center justify-center flex-1 gap-4 px-5">
-            <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-xl font-black text-gray-400">B</div>
-            <div className="text-sm text-gray-500 text-center">돌봄 일정을<br />불러오는 중...</div>
-            <div className="w-8 h-8 border-2 border-gray-300 border-t-gray-600 rounded-full" />
+            <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-xl font-black text-neutral-400">B</div>
+            <div className="text-sm text-neutral-500 text-center">돌봄 일정을<br />불러오는 중...</div>
+            <div className="w-8 h-8 border-2 border-neutral-300 border-t-neutral-600 rounded-full" />
           </div>
         </Screen>
         <Screen label={exceptionScreens["C-02"][0]} number="C-02">
           <PhoneBar /><Bar title="돌봄 링크" mobileOnly />
           <div className="flex flex-col items-center justify-center flex-1 gap-4 px-5">
             <div className="text-3xl">⚠️</div>
-            <div className="text-sm font-bold text-gray-700 text-center">링크를 확인할 수 없어요</div>
-            <div className="text-sm text-gray-600 text-center">링크가 만료됐거나 잘못된 주소입니다</div>
-            <div className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm text-gray-500 text-center">보호자에게 새 링크를 요청해 주세요</div>
-            <p className="text-center text-sm text-gray-700">실제 연락은 미리보기에서 하지 않습니다.</p>
+            <div className="text-sm font-bold text-neutral-700 text-center">링크를 확인할 수 없어요</div>
+            <div className="text-sm text-neutral-600 text-center">링크가 만료됐거나 잘못된 주소입니다</div>
+            <div className="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-sm text-neutral-500 text-center">보호자에게 새 링크를 요청해 주세요</div>
+            <p className="text-center text-sm text-neutral-700">실제 연락은 미리보기에서 하지 않습니다.</p>
           </div>
         </Screen>
       </SectionGroup>
@@ -396,18 +396,18 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
       <SectionGroup title="돌봄자 화면 — 체크박스 버전">
         <Screen label="일정 확인 화면" number="C-A01">
           <PhoneBar />{onNavigate && <Bar title="돌봄 일정" mobileOnly />}
-          <div className="grid shrink-0 gap-2 border-b border-gray-100 px-4 py-3">
+          <div className="grid shrink-0 gap-2 border-b border-neutral-100 px-4 py-3">
             <PetProfileLine pet={onNavigate ? sharedSchedule?.petProfile ?? selectedProfile : examplePets[0]} />
-            <p className="text-sm text-gray-600">보호자: 박지은 · {onNavigate ? schedulePeriod(sharedSchedule ?? period) : "9/24–9/26"}</p>
+            <p className="text-sm text-neutral-600">보호자: 박지은 · {onNavigate ? schedulePeriod(sharedSchedule ?? period) : "9/24–9/26"}</p>
           </div>
-          {onNavigate ? <div className="grid gap-3 p-4 text-sm text-gray-700">
+          {onNavigate ? <div className="grid gap-3 p-4 text-sm text-neutral-700">
             <p className="font-bold">{careDate(careDay)} 돌봄 일정</p>
             <div className="flex gap-2">
               {careDay > 0 && <Btn label="전날" onClick={() => setCareDay(careDay - 1)} />}
               {!lastCareDay && <Btn label="다음 날" onClick={() => setCareDay(careDay + 1)} />}
             </div>
             <p role="status">할 일 {checkedTasks.length}/{careTasks.length} 완료</p>
-            {careTasks.map((task, index) => <label key={index} className="flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 px-3">
+            {careTasks.map((task, index) => <label key={index} className="flex min-h-11 items-center gap-2 rounded-lg border border-neutral-300 px-3">
               <input type="checkbox" className={previewFocus} checked={checkedTasks.includes(index)} disabled={careSubmitted.includes(careDay)} onChange={(event) => setCareChecks({ ...careChecks, [careDay]: event.target.checked ? [...checkedTasks, index] : checkedTasks.filter((item) => item !== index) })} />{task}
             </label>)}
             <p>주의사항: {(sharedSchedule?.notes ?? notes) || "없음"}</p>
@@ -415,19 +415,19 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
             {careSubmitted.includes(careDay) ? <Btn label="완료 내역 보기" filled onClick={go("C-A03")} /> : checkedTasks.length === careTasks.length ? <Btn label="완료 내용 확인" filled onClick={go("C-A02")} /> : <p>할 일을 모두 체크하면 완료 내용을 확인할 수 있어요.</p>}
           </div> : <div className="flex flex-col gap-1.5 px-4 py-2 flex-1">
             <CareDateChips />
-            <div className="w-full bg-gray-100 rounded-full h-1.5"><div className="bg-gray-500 h-1.5 rounded-full w-1/4" /></div>
-            <div className="text-sm text-gray-600">오늘의 돌봄 1/4 완료</div>
+            <div className="w-full bg-neutral-100 rounded-full h-1.5"><div className="bg-neutral-500 h-1.5 rounded-full w-1/4" /></div>
+            <div className="text-sm text-neutral-600">오늘의 돌봄 1/4 완료</div>
             <SectionLabel label="오늘 할 일" />
             <div className="flex flex-col gap-0.5"><CheckItem label="아침 사료 급여 (200g)" time="08:30" photoAttach done /><CheckItem label="저녁 사료 급여" time="18:00" photoAttach /><CheckItem label="산책 30분" time="11:00" photoAttach /><CheckItem label="심장사상충약 투약" time="20:00" photoAttach /></div>
             <SectionLabel label="주의사항" />
-            <div className="text-sm text-gray-500 bg-gray-50 rounded-lg px-2 py-1.5">목줄 필수. 초콜릿·포도 금지.</div>
+            <div className="text-sm text-neutral-500 bg-neutral-50 rounded-lg px-2 py-1.5">목줄 필수. 초콜릿·포도 금지.</div>
             <CareContactFields />
             <UrgentCareCallout />
           </div>}
         </Screen>
         <Screen label="완료 체크" number="C-A02">
           <PhoneBar /><Bar title={onNavigate ? `완료 체크 — ${careDate(careDay)}` : "완료 체크 — 9/24"} />
-          {onNavigate ? <div className="grid gap-3 p-4 text-sm text-gray-700">
+          {onNavigate ? <div className="grid gap-3 p-4 text-sm text-neutral-700">
             <p>{careDate(careDay)} · 할 일 {checkedTasks.length}/{careTasks.length} 완료</p>
             <label className="grid max-w-md gap-1 font-semibold">돌봄 메모 (선택)<textarea className={previewInput} rows={2} value={careMemos[careDay] ?? ""} onChange={(event) => setCareMemos({ ...careMemos, [careDay]: event.target.value })} /></label>
             <Btn label="오늘의 소식 전하기" filled onClick={() => {
@@ -440,18 +440,18 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
             <SectionLabel label="할 일 체크" />
             <div className="flex flex-col gap-0.5"><CheckItem label="아침 사료 급여" time="08:30" done /><CheckItem label="저녁 사료 급여" time="18:10" done /><CheckItem label="산책 30분" time="11:20" done /><CheckItem label="심장사상충약 투약" time="20:00" done /></div>
             <SectionLabel label="메모 (선택)" />
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 min-h-14 text-sm text-gray-600">오늘 돌봄 내용을 간단히 남겨주세요...</div>
-            <div className="flex-1" /><div className="text-sm text-gray-600 text-center">완료 시 보호자에게 알림 전송</div>
+            <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2 min-h-14 text-sm text-neutral-600">오늘 돌봄 내용을 간단히 남겨주세요...</div>
+            <div className="flex-1" /><div className="text-sm text-neutral-600 text-center">완료 시 보호자에게 알림 전송</div>
             <Btn label="오늘의 소식 전하기" filled />
           </div>}
         </Screen>
         <Screen label="돌봄 완료 — 돌봄자" number="C-A03">
           <PhoneBar /><Bar title="돌봄 완료" mobileOnly />
           <div className="flex flex-col items-center justify-center gap-4 flex-1 px-5">
-            <div className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center text-2xl">✓</div>
-            <div className="text-sm font-bold text-gray-700 text-center">오늘 돌봄 완료!</div>
-            <div className="text-sm text-gray-700 text-center">{onNavigate ? "이 미리보기에서만 완료로 표시되며, 실제 알림은 전송되지 않습니다." : "보호자에게 완료 알림을 보냈어요"}</div>
-            {onNavigate && careMemos[careDay] && <p className="w-full break-words rounded-lg border border-gray-200 p-3 text-sm text-gray-700">{careMemos[careDay]}</p>}
+            <div className="w-14 h-14 bg-neutral-100 rounded-full flex items-center justify-center text-2xl">✓</div>
+            <div className="text-sm font-bold text-neutral-700 text-center">오늘 돌봄 완료!</div>
+            <div className="text-sm text-neutral-700 text-center">{onNavigate ? "이 미리보기에서만 완료로 표시되며, 실제 알림은 전송되지 않습니다." : "보호자에게 완료 알림을 보냈어요"}</div>
+            {onNavigate && careMemos[careDay] && <p className="w-full break-words rounded-lg border border-neutral-200 p-3 text-sm text-neutral-700">{careMemos[careDay]}</p>}
           </div>
           <div className="grid gap-2 px-5 pb-6">
             {(!onNavigate || !lastCareDay) && <Btn label="내일 일정 보기" filled onClick={onNavigate ? () => { setCareDay(careDay + 1); onNavigate("C-A01"); } : undefined} />}
@@ -465,35 +465,35 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
       <SectionGroup title="돌봄자 화면 — 체크박스 없는 버전">
         <Screen label="일정 확인 화면" number="C-B01">
           <PhoneBar />
-          <div className="px-4 py-3 border-b border-gray-100 shrink-0"><div className="flex items-center gap-2"><div className="w-7 h-7 bg-gray-200 rounded-full shrink-0" /><div><div className="text-sm font-bold text-gray-700">코코 돌봄 일정</div><div className="text-sm text-gray-600">보호자: 박지은 · 9/24–9/26</div></div></div></div>
+          <div className="px-4 py-3 border-b border-neutral-100 shrink-0"><div className="flex items-center gap-2"><div className="w-7 h-7 bg-neutral-200 rounded-full shrink-0" /><div><div className="text-sm font-bold text-neutral-700">코코 돌봄 일정</div><div className="text-sm text-neutral-600">보호자: 박지은 · 9/24–9/26</div></div></div></div>
           <div className="flex flex-col gap-1.5 px-4 py-2 flex-1">
             <CareDateChips />
-            <div className="w-full bg-gray-100 rounded-full h-1.5"><div className="bg-gray-500 h-1.5 rounded-full w-1/3" /></div>
-            <div className="text-sm text-gray-600">전체 일정 1/3일 진행</div>
+            <div className="w-full bg-neutral-100 rounded-full h-1.5"><div className="bg-neutral-500 h-1.5 rounded-full w-1/3" /></div>
+            <div className="text-sm text-neutral-600">전체 일정 1/3일 진행</div>
             <SectionLabel label="오늘 할 일" />
             <div className="flex flex-col"><PlainCareItem label="아침 사료 급여 (200g)" /><PlainCareItem label="저녁 사료 급여" /><PlainCareItem label="산책 30분" /><PlainCareItem label="심장사상충약 투약" /></div>
             <SectionLabel label="주의사항" />
-            <div className="text-sm text-gray-500 bg-gray-50 rounded-lg px-2 py-1.5">목줄 필수. 초콜릿·포도 금지.</div>
+            <div className="text-sm text-neutral-500 bg-neutral-50 rounded-lg px-2 py-1.5">목줄 필수. 초콜릿·포도 금지.</div>
             <CareContactFields />
           </div>
         </Screen>
         <Screen label="일별 상세 현황" number="C-B02">
           <PhoneBar /><Bar title="9월 24일 상세" />
           <div className="flex flex-col gap-2 px-4 py-3 flex-1">
-            <div className="w-full bg-gray-100 rounded-full h-1.5"><div className="bg-gray-500 h-1.5 rounded-full w-1/3" /></div>
-            <div className="text-sm text-gray-600">전체 일정 1/3일 진행</div>
+            <div className="w-full bg-neutral-100 rounded-full h-1.5"><div className="bg-neutral-500 h-1.5 rounded-full w-1/3" /></div>
+            <div className="text-sm text-neutral-600">전체 일정 1/3일 진행</div>
             <SectionLabel label="오늘 할 일" />
             <div className="flex flex-col"><PlainCareItem label="아침 사료 급여" /><PlainCareItem label="저녁 사료 급여" /><PlainCareItem label="산책 30분" /><PlainCareItem label="심장사상충약 투약" /></div>
             <SectionLabel label="메모 (선택)" />
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 min-h-14 text-sm text-gray-600">오늘 돌봄 내용을 간단히 남겨주세요...</div>
+            <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2 min-h-14 text-sm text-neutral-600">오늘 돌봄 내용을 간단히 남겨주세요...</div>
             <div className="flex-1" />
             <Btn label="돌봄 완료" filled onClick={() => setOpenConfirm("care-detail")} />
           </div>
           {openConfirm === "care-detail" && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30 px-5">
               <div className="w-full rounded-xl bg-white p-4 shadow-lg">
-                <div className="text-sm font-bold text-gray-700">정말 하루 일정을 다 했나요?</div>
-                <div className="mt-1 text-sm leading-relaxed text-gray-500">빠진 일정이 있는지 확인해 주세요.</div>
+                <div className="text-sm font-bold text-neutral-700">정말 하루 일정을 다 했나요?</div>
+                <div className="mt-1 text-sm leading-relaxed text-neutral-500">빠진 일정이 있는지 확인해 주세요.</div>
                 <div className="mt-4 flex gap-2">
                   <div className="flex-1"><Btn label="취소" onClick={() => setOpenConfirm(null)} /></div>
                   <div className="flex-1"><Btn label="돌봄 완료" filled onClick={() => setOpenConfirm(null)} /></div>
@@ -505,10 +505,10 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
         <Screen label="돌봄 완료 — 돌봄자" number="C-B03">
           <PhoneBar /><Bar title="돌봄 완료" mobileOnly />
           <div className="flex flex-col items-center justify-center gap-4 flex-1 px-5">
-            <div className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center text-2xl">✓</div>
-            <div className="text-sm font-bold text-gray-700 text-center">오늘 돌봄 완료!</div>
-            <div className="text-sm text-gray-600 text-center">보호자에게 오늘의 소식을 보냈어요</div>
-            <div className="w-full border border-gray-200 rounded-xl px-3 py-2 text-center text-sm text-gray-500">내일 9/25일 일정도 확인하세요</div>
+            <div className="w-14 h-14 bg-neutral-100 rounded-full flex items-center justify-center text-2xl">✓</div>
+            <div className="text-sm font-bold text-neutral-700 text-center">오늘 돌봄 완료!</div>
+            <div className="text-sm text-neutral-600 text-center">보호자에게 오늘의 소식을 보냈어요</div>
+            <div className="w-full border border-neutral-200 rounded-xl px-3 py-2 text-center text-sm text-neutral-500">내일 9/25일 일정도 확인하세요</div>
           </div>
           <div className="px-5 pb-6"><Btn label="내일 일정 보기" /></div>
         </Screen>
@@ -528,7 +528,7 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
               ["날짜별 할 일", "할 일을 1개 이상 추가해 주세요."],
             ]).map(([label, message]) => (
               <div key={label}>
-                <div className="mb-1 text-sm font-semibold text-gray-700">{label}</div>
+                <div className="mb-1 text-sm font-semibold text-neutral-700">{label}</div>
                 <Placeholder h="h-7" className="border border-red-300 bg-red-50" />
                 <p className="mt-1 text-sm text-red-800">{message}</p>
               </div>
@@ -554,23 +554,23 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
           <PhoneBar /><Bar title="저장 실패" mobileOnly />
           <div className="flex flex-col items-center justify-center gap-4 flex-1 px-5">
             <div className="text-3xl">⚠️</div>
-            <div className="text-center text-base font-bold text-gray-800">저장에 실패했어요</div>
-            <p className="text-center text-sm text-gray-700">네트워크 연결을 확인하거나 잠시 후 다시 시도해 주세요.</p>
+            <div className="text-center text-base font-bold text-neutral-900">저장에 실패했어요</div>
+            <p className="text-center text-sm text-neutral-700">네트워크 연결을 확인하거나 잠시 후 다시 시도해 주세요.</p>
             <div className="flex w-full flex-col gap-2"><Btn label={onNavigate ? "저장 확인 화면으로 돌아가기" : "다시 시도"} filled onClick={go("B-07")} /><Btn label="임시 저장 후 나가기" onClick={go("B-17")} /></div>
           </div>
         </Screen>
         <Screen label={addedScreens["B-17"][0]} number="B-17">
           <PhoneBar /><Bar title="임시 저장한 일정" />
-          <div className="grid gap-3 p-4 text-sm text-gray-700">
+          <div className="grid gap-3 p-4 text-sm text-neutral-700">
             <p role="status">이 미리보기에서만 초안을 이어서 볼 수 있어요. 새로고침하면 사라집니다.</p>
-            <p className="rounded-lg border border-gray-200 p-3">{selectedPet} · {periodLabel} · 할 일 {tasks.length}개</p>
+            <p className="rounded-lg border border-neutral-200 p-3">{selectedPet} · {periodLabel} · 할 일 {tasks.length}개</p>
             <Btn label="이어서 작성하기" filled onClick={go("B-07")} />
           </div>
         </Screen>
         <Screen label={exceptionScreens["D-04"][0]} number="D-04">
           <PhoneBar /><Bar title="오류 상태 패턴" />
           <div className="flex flex-1 flex-col gap-2 px-4 py-3">
-            <p className="text-sm leading-relaxed text-gray-700">오류의 이유와 사용자가 취할 수 있는 다음 행동을 함께 안내합니다.</p>
+            <p className="text-sm leading-relaxed text-neutral-700">오류의 이유와 사용자가 취할 수 있는 다음 행동을 함께 안내합니다.</p>
             {[
               ["필수값 / 형식", "입력값을 확인해 주세요", "필드 하단 안내"],
               ["중복 정보", "이미 가입된 이메일입니다", "로그인 또는 찾기"],
@@ -578,8 +578,8 @@ export function Wireframes({ careVariant, pets, onNavigate, onRegister, draftPet
               ["권한 / 만료", "접근할 수 없는 링크입니다", "새 링크 요청"],
               ["네트워크 / 서버", "저장에 실패했습니다", "재시도 · 임시 저장"],
             ].map(([type, message, action]) => (
-              <div key={type} className="rounded-lg border border-gray-200 p-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-1 text-sm text-gray-700"><strong>{type}</strong><span>{action}</span></div>
+              <div key={type} className="rounded-lg border border-neutral-200 p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-sm text-neutral-700"><strong>{type}</strong><span>{action}</span></div>
                 <p className="mt-1 text-sm text-red-800">{message}</p>
               </div>
             ))}
