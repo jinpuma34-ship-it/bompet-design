@@ -386,7 +386,7 @@ export function previewDateAfter(days: number) {
 
 export function FirstCareSchedule({ pet, onCreate, onRegister }: { pet?: PreviewPet; onCreate?: () => void; onRegister?: () => void }) {
   return (
-    <section className="grid min-h-64 content-center justify-items-center gap-3 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-5 text-center">
+    <section className="grid min-h-64 content-center justify-items-center gap-3 rounded-2xl border border-dashed border-primary-3 bg-primary-1 p-5 text-center">
       <div className="grid size-12 place-items-center rounded-2xl border border-neutral-200 bg-white text-neutral-700">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
           <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" />

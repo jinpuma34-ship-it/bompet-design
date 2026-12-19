@@ -60,3 +60,9 @@
   font-style: normal;
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWind-ExtraBold.woff') format('woff');
 }
+
+/* Style guide: checkbox and radio use the brand action color */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary-6);
+}

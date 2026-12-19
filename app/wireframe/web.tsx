@@ -138,7 +138,7 @@ export function WebDashboardWireframe({ pets, onRegister, documentPage }: { pets
       <div className="flex min-h-[720px] flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm md:flex-row">
         <aside className={caregiverView ? "hidden" : "flex shrink-0 flex-col border-b border-neutral-200 bg-neutral-50 p-4 md:w-52 md:border-r md:border-b-0"}>
           <div className="flex items-center gap-2 border-b border-neutral-200 pb-4">
-            <Logo size={48} />
+            <Logo size={64} className="-my-2 -ml-2" />
             <div>
               <div className="text-sm font-bold text-neutral-700" style={{ fontFamily: "'TmoneyRoundWind', sans-serif" }}>봄펫</div>
               <div className="text-sm text-neutral-600">보호자 웹</div>
